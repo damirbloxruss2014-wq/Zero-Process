@@ -16,7 +16,7 @@ namespace ZeroProcess
                      ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw |
                      ControlStyles.SupportsTransparentBackColor, true);
             AutoSize = false;
-            Font = new Font("Segoe UI", 8.75f);
+            Font = new Font(Localization.UiFontFamily, 8.75f);
             ForeColor = Theme.TextSecondary;
             BackColor = Theme.Card;
             Cursor = Cursors.Hand;

@@ -9,7 +9,15 @@ namespace ZeroProcess
 {
     internal sealed partial class MainForm
     {
-        private static readonly CultureInfo Ru = CultureInfo.GetCultureInfo("ru-RU");
+        private static CultureInfo Cul
+        {
+            get { return Localization.Culture; }
+        }
+
+        private static string F(string key, params object[] args)
+        {
+            return Localization.F(key, args);
+        }
 
         // ----- Жизненный цикл окна -----
 
@@ -49,14 +57,13 @@ namespace ZeroProcess
                 _lblTotalValue.Text = FormatStat(total, 1);
                 _lblUsedValue.Text = FormatStat(used, 1);
                 _lblAvailValue.Text = FormatStat(available, 1);
-                _lblLoadValue.Text = string.Format(Ru, "{0:0}%", load * 100.0);
+                _lblLoadValue.Text = string.Format(Cul, "{0:0}%", load * 100.0);
                 _lblLoadValue.ForeColor = load >= 0.85 ? Theme.Danger : (load >= 0.70 ? Theme.Warning : Theme.Accent);
                 _memoryBar.Value = load;
 
                 if (writeInitialLog && !_memoryErrorLogged)
                 {
-                    AppendLog(string.Format(Ru, "Система: ОЗУ {0}, доступно {1}, занято {2:0}%.",
-                        FormatStat(total, 1), FormatStat(available, 1), load * 100.0), Theme.LogInfo);
+                    AppendLog(F(K.LogSystem, FormatStat(total, 1), FormatStat(available, 1), load * 100.0), Theme.LogInfo);
                 }
             }
             catch (Exception ex)
@@ -64,7 +71,7 @@ namespace ZeroProcess
                 if (!_memoryErrorLogged)
                 {
                     _memoryErrorLogged = true;
-                    AppendLog("Не удалось получить сведения о памяти: " + ex.Message, Theme.LogWarning);
+                    AppendLog(F(K.LogMemoryError, ex.Message), Theme.LogWarning);
                 }
             }
         }
@@ -76,7 +83,7 @@ namespace ZeroProcess
                 return;
             }
 
-            SetBusy(true, "Оптимизация памяти…");
+            SetBusy(true, T(K.StatusOptimizing));
             _refreshTimer.Stop();
 
             bool failed = false;
@@ -88,52 +95,45 @@ namespace ZeroProcess
                 RefreshMemory(false);
 
                 string freed = FormatFreed(result.FreedBytes);
-                string beforeAfter = string.Format(Ru, "{0} → {1}",
+                string beforeAfter = string.Format(Cul, "{0} → {1}",
                     FormatStat(result.AvailableBeforeBytes, 2), FormatStat(result.AvailableAfterBytes, 2));
-                string processes = string.Format(Ru, "свёрнуто процессов: {0}", result.ProcessesTrimmed);
+                string processes = F(K.OptProcessesTrimmed, result.ProcessesTrimmed);
                 if (result.ProcessesSkipped > 0)
                 {
-                    processes += string.Format(Ru, ", пропущено: {0}", result.ProcessesSkipped);
+                    processes += F(K.OptProcessesSkipped, result.ProcessesSkipped);
                 }
 
                 if (result.StandbyListPurged)
                 {
                     _lblOptimizeResult.ForeColor = Theme.LogSuccess;
-                    _lblOptimizeResult.Text = string.Format(Ru, "Освобождено {0}. Доступно: {1}.", freed, beforeAfter);
-                    AppendLog(string.Format(Ru, "Оптимизация памяти: освобождено {0}; доступно {1}; {2}.",
-                        freed, beforeAfter, processes), Theme.LogSuccess);
+                    _lblOptimizeResult.Text = F(K.OptSuccessLabel, freed, beforeAfter);
+                    AppendLog(F(K.OptSuccessLog, freed, beforeAfter, processes), Theme.LogSuccess);
                 }
                 else
                 {
                     warning = true;
-                    string reason = string.IsNullOrEmpty(result.StandbyError) ? "неизвестная ошибка" : result.StandbyError;
+                    string reason = string.IsNullOrEmpty(result.StandbyError) ? T(K.OptUnknownError) : result.StandbyError;
 
                     _lblOptimizeResult.ForeColor = Theme.Warning;
-                    if (reason.IndexOf("администратор", StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        _lblOptimizeResult.Text = "Рабочие наборы свёрнуты. Для очистки списка ожидания нужны права администратора.";
-                    }
-                    else
-                    {
-                        _lblOptimizeResult.Text = "Рабочие наборы свёрнуты, но список ожидания очистить не удалось.";
-                    }
+                    _lblOptimizeResult.Text = result.StandbyRequiresAdmin
+                        ? T(K.OptStandbyNoAdminLabel)
+                        : T(K.OptStandbyFailedLabel);
 
-                    AppendLog(string.Format(Ru, "Оптимизация памяти: освобождено {0}; доступно {1}; {2}. Список ожидания не очищен: {3}.",
-                        freed, beforeAfter, processes, reason), Theme.LogWarning);
+                    AppendLog(F(K.OptWarningLog, freed, beforeAfter, processes, reason), Theme.LogWarning);
                 }
             }
             catch (Exception ex)
             {
                 failed = true;
                 _lblOptimizeResult.ForeColor = Theme.LogError;
-                _lblOptimizeResult.Text = "Не удалось выполнить оптимизацию памяти.";
-                AppendLog("Ошибка оптимизации памяти: " + ex.Message, Theme.LogError);
-                MessageBox.Show(this, "Не удалось оптимизировать память:\n\n" + ex.Message,
+                _lblOptimizeResult.Text = T(K.OptFailedLabel);
+                AppendLog(F(K.OptFailedLog, ex.Message), Theme.LogError);
+                MessageBox.Show(this, F(K.OptFailedDialog, ex.Message),
                     "Zero Process", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
-                SetBusy(false, failed ? "Ошибка" : (warning ? "Готово с замечаниями" : "Готово"));
+                SetBusy(false, failed ? T(K.StatusError) : (warning ? T(K.StatusDoneWarnings) : T(K.StatusDone)));
                 _refreshTimer.Start();
             }
         }
@@ -160,19 +160,19 @@ namespace ZeroProcess
             List<string> lines = new List<string>();
             if ((targets & CleanupTargets.TempFiles) != 0)
             {
-                lines.Add("•  Временные файлы (Temp пользователя и Windows)");
+                lines.Add(T(K.TargetTempLine));
             }
             if ((targets & CleanupTargets.RecycleBin) != 0)
             {
-                lines.Add("•  Корзина (безвозвратное удаление)");
+                lines.Add(T(K.TargetRecycleLine));
             }
             if ((targets & CleanupTargets.Thumbnails) != 0)
             {
-                lines.Add("•  Кэш эскизов (Windows создаст его заново)");
+                lines.Add(T(K.TargetThumbsLine));
             }
             if ((targets & CleanupTargets.ErrorReports) != 0)
             {
-                lines.Add("•  Отчёты об ошибках Windows");
+                lines.Add(T(K.TargetWerLine));
             }
             return string.Join("\n", lines.ToArray());
         }
@@ -187,21 +187,20 @@ namespace ZeroProcess
             CleanupTargets targets = GetSelectedTargets();
             if (targets == CleanupTargets.None)
             {
-                MessageBox.Show(this, "Выберите хотя бы один пункт для очистки.", "Zero Process",
+                MessageBox.Show(this, T(K.CleanNoTargets), "Zero Process",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            string question = "Очистить выбранные элементы?\n\n" + BuildTargetsList(targets) +
-                "\n\nФайлы будут удалены безвозвратно. Занятые системой файлы будут пропущены.";
-            DialogResult answer = MessageBox.Show(this, question, "Подтверждение очистки",
+            string question = string.Format(Cul, T(K.CleanConfirmQuestion), BuildTargetsList(targets));
+            DialogResult answer = MessageBox.Show(this, question, T(K.CleanConfirmTitle),
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
             if (answer != DialogResult.Yes)
             {
                 return;
             }
 
-            SetBusy(true, "Очистка файлов…");
+            SetBusy(true, T(K.StatusCleaning));
             _refreshTimer.Stop();
 
             bool failed = false;
@@ -220,30 +219,30 @@ namespace ZeroProcess
                 List<string> details = new List<string>();
                 if ((targets & CleanupTargets.TempFiles) != 0)
                 {
-                    details.Add(string.Format(Ru, "временные файлы — {0}, удалено {1}",
+                    details.Add(F(K.DetailTemp,
                         FormatFreed(result.TempBytesFreed), FilesPhrase(result.TempFilesDeleted)));
                 }
                 if ((targets & CleanupTargets.RecycleBin) != 0)
                 {
                     if (result.RecycleSucceeded)
                     {
-                        details.Add(string.Format(Ru, "корзина — {0}, {1}",
+                        details.Add(F(K.DetailRecycle,
                             FormatFreed(result.RecycleBytesFreed), ItemsPhrase(result.RecycleItems)));
                     }
                     else
                     {
-                        details.Add("корзина — ошибка: " + (string.IsNullOrEmpty(result.RecycleError)
-                            ? "не удалось очистить" : result.RecycleError));
+                        details.Add(F(K.DetailRecycleError, string.IsNullOrEmpty(result.RecycleError)
+                            ? T(K.RecycleFailedFallback) : result.RecycleError));
                     }
                 }
                 if ((targets & CleanupTargets.Thumbnails) != 0)
                 {
-                    details.Add(string.Format(Ru, "кэш эскизов — {0}, удалено {1}",
+                    details.Add(F(K.DetailThumbs,
                         FormatFreed(result.ThumbBytesFreed), FilesPhrase(result.ThumbFilesDeleted)));
                 }
                 if ((targets & CleanupTargets.ErrorReports) != 0)
                 {
-                    details.Add(string.Format(Ru, "отчёты об ошибках — {0}, удалено {1}",
+                    details.Add(F(K.DetailWer,
                         FormatFreed(result.WerBytesFreed), FilesPhrase(result.WerFilesDeleted)));
                 }
 
@@ -254,40 +253,40 @@ namespace ZeroProcess
                 if (nothingDeleted && !warning)
                 {
                     _lblCleanResult.ForeColor = Theme.TextMuted;
-                    _lblCleanResult.Text = "Удалять нечего: выбранные категории уже пусты.";
-                    AppendLog("Очистка завершена: удалять нечего, выбранные категории пусты.", Theme.LogInfo);
+                    _lblCleanResult.Text = T(K.CleanNothingLabel);
+                    AppendLog(T(K.CleanNothingLog), Theme.LogInfo);
                 }
                 else
                 {
                     List<string> summaryParts = new List<string>();
-                    summaryParts.Add("освобождено " + totalText);
+                    summaryParts.Add(F(K.SummaryFreed, totalText));
                     if (deletedFiles > 0)
                     {
-                        summaryParts.Add("удалено " + FilesPhrase(deletedFiles));
+                        summaryParts.Add(F(K.SummaryDeleted, FilesPhrase(deletedFiles)));
                     }
                     if (result.RecycleSucceeded && result.RecycleItems > 0)
                     {
-                        summaryParts.Add("очищено элементов корзины: " + result.RecycleItems.ToString("N0", Ru));
+                        summaryParts.Add(F(K.SummaryRecycleItems, result.RecycleItems.ToString("N0", Cul)));
                     }
                     if (summaryParts.Count == 1)
                     {
-                        summaryParts.Add("удалено 0 файлов");
+                        summaryParts.Add(T(K.SummaryZeroFiles));
                     }
 
                     string summary = string.Join(", ", summaryParts.ToArray());
-                    string labelText = char.ToUpper(summary[0], Ru) + summary.Substring(1) + ".";
+                    string labelText = char.ToUpper(summary[0], Cul) + summary.Substring(1) + ".";
                     if (anySkipped)
                     {
-                        labelText += string.Format(Ru, " Пропущено: {0}.", result.TotalSkipped);
+                        labelText += F(K.SummarySkippedSuffix, result.TotalSkipped);
                     }
                     if (recycleFailed)
                     {
-                        labelText += " Корзина не очищена.";
+                        labelText += T(K.SummaryRecycleFailedSuffix);
                     }
                     _lblCleanResult.Text = labelText;
                     _lblCleanResult.ForeColor = warning ? Theme.Warning : Theme.LogSuccess;
 
-                    AppendLog("Очистка завершена: " + summary + ".",
+                    AppendLog(F(K.CleanDoneLog, summary),
                         warning ? Theme.LogWarning : Theme.LogSuccess);
                     if (details.Count > 0)
                     {
@@ -299,14 +298,14 @@ namespace ZeroProcess
             {
                 failed = true;
                 _lblCleanResult.ForeColor = Theme.LogError;
-                _lblCleanResult.Text = "Не удалось выполнить очистку.";
-                AppendLog("Ошибка очистки: " + ex.Message, Theme.LogError);
-                MessageBox.Show(this, "Не удалось выполнить очистку:\n\n" + ex.Message,
+                _lblCleanResult.Text = T(K.CleanFailedLabel);
+                AppendLog(F(K.CleanFailedLog, ex.Message), Theme.LogError);
+                MessageBox.Show(this, F(K.CleanFailedDialog, ex.Message),
                     "Zero Process", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
-                SetBusy(false, failed ? "Ошибка" : (warning ? "Готово с замечаниями" : "Готово"));
+                SetBusy(false, failed ? T(K.StatusError) : (warning ? T(K.StatusDoneWarnings) : T(K.StatusDone)));
                 _refreshTimer.Start();
                 StartEstimateRefresh(false);
             }
@@ -355,12 +354,11 @@ namespace ZeroProcess
                     CleanupTargets selected = GetSelectedTargets();
                     if (selected == CleanupTargets.None)
                     {
-                        AppendLog("Оценка объёма обновлена.", Theme.LogInfo);
+                        AppendLog(T(K.EstimateUpdated), Theme.LogInfo);
                     }
                     else
                     {
-                        AppendLog("Оценка объёма обновлена: можно освободить ≈ " +
-                            FormatFreed(estimate.BytesFor(selected)) + ".", Theme.LogInfo);
+                        AppendLog(F(K.EstimateUpdatedFreed, FormatFreed(estimate.BytesFor(selected))), Theme.LogInfo);
                     }
                 }
             }
@@ -372,11 +370,11 @@ namespace ZeroProcess
                 }
 
                 _estimate = null;
-                _lblEstimate.Text = "Не удалось оценить объём";
+                _lblEstimate.Text = T(K.EstimateFailed);
                 _lblEstimate.ForeColor = Theme.Warning;
                 if (manual)
                 {
-                    AppendLog("Не удалось оценить объём файлов: " + ex.Message, Theme.LogWarning);
+                    AppendLog(F(K.EstimateFailedLog, ex.Message), Theme.LogWarning);
                 }
             }
         }
@@ -391,19 +389,19 @@ namespace ZeroProcess
             CleanupTargets selected = GetSelectedTargets();
             if (selected == CleanupTargets.None)
             {
-                _lblEstimate.Text = "Выберите, что очистить";
+                _lblEstimate.Text = T(K.EstimateSelectPrompt);
                 _lblEstimate.ForeColor = Theme.TextMuted;
                 return;
             }
 
             if (_estimate == null)
             {
-                _lblEstimate.Text = "Оценка объёма…";
+                _lblEstimate.Text = T(K.EstimateScanning);
                 _lblEstimate.ForeColor = Theme.TextMuted;
                 return;
             }
 
-            _lblEstimate.Text = "Можно освободить: ≈ " + FormatFreed(_estimate.BytesFor(selected));
+            _lblEstimate.Text = F(K.EstimateCanFree, FormatFreed(_estimate.BytesFor(selected)));
             _lblEstimate.ForeColor = Theme.SuccessSoft;
         }
 
@@ -454,7 +452,7 @@ namespace ZeroProcess
             _rtbLog.SelectionStart = _rtbLog.TextLength;
             _rtbLog.SelectionLength = 0;
             _rtbLog.SelectionColor = Theme.TextDim;
-            _rtbLog.AppendText(DateTime.Now.ToString("HH:mm:ss", Ru) + "   ");
+            _rtbLog.AppendText(DateTime.Now.ToString("HH:mm:ss", Cul) + "   ");
             _rtbLog.SelectionColor = color;
             _rtbLog.AppendText(message + Environment.NewLine);
             _rtbLog.SelectionColor = _rtbLog.ForeColor;
@@ -486,81 +484,26 @@ namespace ZeroProcess
             }
         }
 
-        // ----- Форматирование -----
+        // ----- Форматирование (с учётом языка) -----
 
         private static string FormatStat(ulong bytes, int decimals)
         {
-            const double GiB = 1024.0 * 1024.0 * 1024.0;
-            const double MiB = 1024.0 * 1024.0;
-            if (bytes >= 1073741824UL)
-            {
-                return (bytes / GiB).ToString("N" + decimals, Ru) + " ГБ";
-            }
-            return (bytes / MiB).ToString("N0", Ru) + " МБ";
+            return Localization.FormatStat(bytes, decimals);
         }
 
         private static string FormatFreed(long bytes)
         {
-            const double GiB = 1024.0 * 1024.0 * 1024.0;
-            const double MiB = 1024.0 * 1024.0;
-            if (bytes <= 0L)
-            {
-                return "0 МБ";
-            }
-            if (bytes >= 1024L * 1024L * 1024L)
-            {
-                return (bytes / GiB).ToString("N2", Ru) + " ГБ";
-            }
-            if (bytes >= 10L * 1024L * 1024L)
-            {
-                return Math.Round(bytes / MiB).ToString("N0", Ru) + " МБ";
-            }
-            if (bytes >= 1024L * 1024L)
-            {
-                return (bytes / MiB).ToString("N1", Ru) + " МБ";
-            }
-            long kilobytes = Math.Max(1L, (long)Math.Round(bytes / 1024.0));
-            return kilobytes.ToString("N0", Ru) + " КБ";
+            return Localization.FormatFreed(bytes);
         }
 
         private static string FilesPhrase(int count)
         {
-            return count.ToString("N0", Ru) + " " + Plural(count, "файл", "файла", "файлов");
+            return Localization.FilesPhrase(count);
         }
 
         private static string ItemsPhrase(long count)
         {
-            int mod10 = (int)(count % 10L);
-            int mod100 = (int)(count % 100L);
-            string word;
-            if (mod10 == 1 && mod100 != 11)
-            {
-                word = "элемент";
-            }
-            else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14))
-            {
-                word = "элемента";
-            }
-            else
-            {
-                word = "элементов";
-            }
-            return count.ToString("N0", Ru) + " " + word;
-        }
-
-        private static string Plural(int count, string one, string few, string many)
-        {
-            int mod10 = count % 10;
-            int mod100 = count % 100;
-            if (mod10 == 1 && mod100 != 11)
-            {
-                return one;
-            }
-            if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14))
-            {
-                return few;
-            }
-            return many;
+            return Localization.ItemsPhrase(count);
         }
     }
 }

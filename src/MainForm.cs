@@ -9,6 +9,11 @@ namespace ZeroProcess
     {
         private const int CardDesignWidth = 432;
 
+        private static string T(string key)
+        {
+            return Localization.T(key);
+        }
+
         private readonly Timer _refreshTimer;
         private bool _busy;
         private CleanupEstimate _estimate;
@@ -45,7 +50,7 @@ namespace ZeroProcess
             InitializeForm();
             BuildUi();
 
-            AppendLog("Zero Process запущен. Все операции выполняются локально на этом компьютере.", Theme.LogInfo);
+            AppendLog(T(K.LogStarted), Theme.LogInfo);
 
             _refreshTimer = new Timer();
             _refreshTimer.Interval = 1500;
@@ -60,8 +65,8 @@ namespace ZeroProcess
             AutoScaleDimensions = new SizeF(96f, 96f);
             AutoScaleMode = AutoScaleMode.Dpi;
 
-            Text = "Zero Process — очистка и оптимизация памяти";
-            Font = new Font("Segoe UI", 9f);
+            Text = T(K.AppTitle);
+            Font = new Font(Localization.UiFontFamily, 9f);
             BackColor = Theme.Background;
             ForeColor = Theme.TextPrimary;
             ClientSize = new Size(920, 640);
@@ -112,7 +117,7 @@ namespace ZeroProcess
         {
             Label label = new Label();
             label.Text = text;
-            label.Font = new Font("Segoe UI", fontSize, fontStyle);
+            label.Font = new Font(Localization.UiFontFamily, fontSize, fontStyle);
             label.ForeColor = foreColor;
             label.BackColor = backColor;
             label.AutoSize = false;
@@ -131,7 +136,7 @@ namespace ZeroProcess
             title.AutoSize = true;
             title.Location = new Point(0, 0);
 
-            Label subtitle = CreateLabel("Оптимизатор и очиститель памяти Windows", 8.75f, FontStyle.Regular, Theme.TextMuted, Theme.Background);
+            Label subtitle = CreateLabel(T(K.Subtitle), 8.75f, FontStyle.Regular, Theme.TextMuted, Theme.Background);
             subtitle.AutoSize = true;
             subtitle.Location = new Point(2, 30);
 
@@ -140,12 +145,12 @@ namespace ZeroProcess
             _lblAdmin.TextAlign = ContentAlignment.MiddleRight;
             if (NativeMethods.IsAdministrator())
             {
-                _lblAdmin.Text = "●  Режим администратора";
+                _lblAdmin.Text = T(K.AdminMode);
                 _lblAdmin.ForeColor = Theme.SuccessSoft;
             }
             else
             {
-                _lblAdmin.Text = "●  Ограниченный режим";
+                _lblAdmin.Text = T(K.LimitedMode);
                 _lblAdmin.ForeColor = Theme.Warning;
             }
             _lblAdmin.Location = new Point(520, 13);
@@ -173,12 +178,12 @@ namespace ZeroProcess
             head.Height = 18;
             head.BackColor = Theme.Card;
 
-            Label caption = CreateLabel("ОПЕРАТИВНАЯ ПАМЯТЬ", 8f, FontStyle.Bold, Theme.AccentSoft, Theme.Card);
+            Label caption = CreateLabel(T(K.MemoryCaption), 8f, FontStyle.Bold, Theme.AccentSoft, Theme.Card);
             caption.AutoSize = true;
             caption.Dock = DockStyle.Left;
             caption.TextAlign = ContentAlignment.MiddleLeft;
 
-            Label auto = CreateLabel("Обновляется автоматически", 8.25f, FontStyle.Regular, Theme.TextDim, Theme.Card);
+            Label auto = CreateLabel(T(K.AutoRefresh), 8.25f, FontStyle.Regular, Theme.TextDim, Theme.Card);
             auto.AutoSize = true;
             auto.Dock = DockStyle.Right;
             auto.TextAlign = ContentAlignment.MiddleRight;
@@ -201,10 +206,10 @@ namespace ZeroProcess
             stats.RowStyles.Add(new RowStyle(SizeType.Absolute, 17f));
             stats.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
 
-            AddStat(stats, 0, "Всего ОЗУ", Theme.TextPrimary, out _lblTotalValue);
-            AddStat(stats, 1, "Используется", Theme.TextPrimary, out _lblUsedValue);
-            AddStat(stats, 2, "Доступно", Theme.SuccessSoft, out _lblAvailValue);
-            AddStat(stats, 3, "Занято", Theme.Accent, out _lblLoadValue);
+            AddStat(stats, 0, T(K.StatTotal), Theme.TextPrimary, out _lblTotalValue);
+            AddStat(stats, 1, T(K.StatUsed), Theme.TextPrimary, out _lblUsedValue);
+            AddStat(stats, 2, T(K.StatAvail), Theme.SuccessSoft, out _lblAvailValue);
+            AddStat(stats, 3, T(K.StatLoad), Theme.Accent, out _lblLoadValue);
 
             _memoryBar = new MemoryBar();
             _memoryBar.Dock = DockStyle.Bottom;
@@ -280,33 +285,33 @@ namespace ZeroProcess
             card.Size = new Size(CardDesignWidth, 240);
             card.BackColor = Theme.Card;
 
-            Label caption = CreateLabel("ОПЕРАТИВНАЯ ПАМЯТЬ", 8f, FontStyle.Bold, Theme.AccentSoft, Theme.Card);
+            Label caption = CreateLabel(T(K.MemoryCaption), 8f, FontStyle.Bold, Theme.AccentSoft, Theme.Card);
             caption.AutoSize = true;
             caption.Location = new Point(16, 12);
 
-            Label title = CreateLabel("Оптимизировать память", 13f, FontStyle.Bold, Theme.TextPrimary, Theme.Card);
+            Label title = CreateLabel(T(K.OptimizeTitle), 13f, FontStyle.Bold, Theme.TextPrimary, Theme.Card);
             title.AutoSize = true;
             title.Location = new Point(15, 28);
 
             Label description = CreateLabel(
-                "Сворачивает рабочие наборы процессов и очищает список ожидания (standby list), возвращая память системе.",
+                T(K.OptimizeDescription),
                 8.75f, FontStyle.Regular, Theme.TextMuted, Theme.Card);
             description.Location = new Point(16, 60);
             description.Size = new Size(CardDesignWidth - 32, 44);
             description.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 
-            _lblMemHint = CreateLabel("Обычно занимает 1–2 секунды", 8.25f, FontStyle.Regular, Theme.TextDim, Theme.Card);
+            _lblMemHint = CreateLabel(T(K.OptimizeHint), 8.25f, FontStyle.Regular, Theme.TextDim, Theme.Card);
             _lblMemHint.Location = new Point(16, 117);
             _lblMemHint.Size = new Size(CardDesignWidth - 32, 22);
             _lblMemHint.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             _lblMemHint.TextAlign = ContentAlignment.MiddleLeft;
 
-            _btnOptimize = CreatePrimaryButton("Оптимизировать память", 218);
+            _btnOptimize = CreatePrimaryButton(T(K.OptimizeButton), 218);
             _btnOptimize.Location = new Point(16, 144);
             _btnOptimize.TabIndex = 0;
             _btnOptimize.Click += OnOptimizeClick;
 
-            _lblOptimizeResult = CreateLabel("Результат появится здесь после оптимизации.", 8.5f, FontStyle.Regular, Theme.TextDim, Theme.Card);
+            _lblOptimizeResult = CreateLabel(T(K.OptimizeResultPlaceholder), 8.5f, FontStyle.Regular, Theme.TextDim, Theme.Card);
             _lblOptimizeResult.Location = new Point(16, 192);
             _lblOptimizeResult.Size = new Size(CardDesignWidth - 32, 38);
             _lblOptimizeResult.Anchor = AnchorStyles.Top | AnchorStyles.Left;
@@ -349,20 +354,20 @@ namespace ZeroProcess
             card.Size = new Size(CardDesignWidth, 240);
             card.BackColor = Theme.Card;
 
-            Label caption = CreateLabel("ОЧИСТКА ФАЙЛОВ", 8f, FontStyle.Bold, Theme.SuccessSoft, Theme.Card);
+            Label caption = CreateLabel(T(K.CleanupCaption), 8f, FontStyle.Bold, Theme.SuccessSoft, Theme.Card);
             caption.AutoSize = true;
             caption.Location = new Point(16, 12);
 
-            Label title = CreateLabel("Очистить временные файлы", 13f, FontStyle.Bold, Theme.TextPrimary, Theme.Card);
+            Label title = CreateLabel(T(K.CleanupTitle), 13f, FontStyle.Bold, Theme.TextPrimary, Theme.Card);
             title.AutoSize = true;
             title.Location = new Point(15, 28);
 
-            _chkTemp = CreateCheckBox("Временные файлы", new Point(16, 58), new Size(176, 24), true, 0);
-            _chkRecycle = CreateCheckBox("Корзина", new Point(200, 58), new Size(196, 24), false, 1);
-            _chkThumbs = CreateCheckBox("Кэш эскизов", new Point(16, 84), new Size(176, 24), true, 2);
-            _chkWer = CreateCheckBox("Отчёты об ошибках", new Point(200, 84), new Size(196, 24), true, 3);
+            _chkTemp = CreateCheckBox(T(K.ChkTemp), new Point(16, 58), new Size(176, 24), true, 0);
+            _chkRecycle = CreateCheckBox(T(K.ChkRecycle), new Point(200, 58), new Size(196, 24), false, 1);
+            _chkThumbs = CreateCheckBox(T(K.ChkThumbs), new Point(16, 84), new Size(176, 24), true, 2);
+            _chkWer = CreateCheckBox(T(K.ChkWer), new Point(200, 84), new Size(196, 24), true, 3);
 
-            _lblEstimate = CreateLabel("Оценка объёма…", 8.75f, FontStyle.Bold, Theme.TextMuted, Theme.Card);
+            _lblEstimate = CreateLabel(T(K.EstimateScanning), 8.75f, FontStyle.Bold, Theme.TextMuted, Theme.Card);
             _lblEstimate.Location = new Point(16, 117);
             _lblEstimate.Size = new Size(288, 24);
             _lblEstimate.Anchor = AnchorStyles.Top | AnchorStyles.Left;
@@ -370,8 +375,8 @@ namespace ZeroProcess
             _lblEstimate.AutoEllipsis = true;
 
             _btnRefreshEstimate = new RoundedButton();
-            _btnRefreshEstimate.Text = "Пересчитать";
-            _btnRefreshEstimate.Font = new Font("Segoe UI", 8.25f, FontStyle.Bold);
+            _btnRefreshEstimate.Text = T(K.RefreshButton);
+            _btnRefreshEstimate.Font = new Font(Localization.UiFontFamily, 8.25f, FontStyle.Bold);
             _btnRefreshEstimate.Size = new Size(104, 28);
             _btnRefreshEstimate.Location = new Point(312, 115);
             _btnRefreshEstimate.Anchor = AnchorStyles.Top | AnchorStyles.Left;
@@ -384,7 +389,7 @@ namespace ZeroProcess
             _btnRefreshEstimate.TabIndex = 5;
             _btnRefreshEstimate.Click += OnRefreshEstimateClick;
 
-            _btnClean = CreatePrimaryButton("Очистить выбранное", 194);
+            _btnClean = CreatePrimaryButton(T(K.CleanButton), 194);
             _btnClean.NormalColor = Theme.Success;
             _btnClean.HoverColor = Theme.SuccessHover;
             _btnClean.PressedColor = Theme.SuccessPressed;
@@ -393,7 +398,7 @@ namespace ZeroProcess
             _btnClean.TabIndex = 4;
             _btnClean.Click += OnCleanClick;
 
-            _lblCleanResult = CreateLabel("Результат появится здесь после очистки.", 8.5f, FontStyle.Regular, Theme.TextDim, Theme.Card);
+            _lblCleanResult = CreateLabel(T(K.CleanResultPlaceholder), 8.5f, FontStyle.Regular, Theme.TextDim, Theme.Card);
             _lblCleanResult.Location = new Point(16, 192);
             _lblCleanResult.Size = new Size(CardDesignWidth - 32, 38);
             _lblCleanResult.Anchor = AnchorStyles.Top | AnchorStyles.Left;
@@ -434,13 +439,13 @@ namespace ZeroProcess
             head.Height = 22;
             head.BackColor = Theme.Card;
 
-            Label caption = CreateLabel("ЖУРНАЛ ДЕЙСТВИЙ", 8f, FontStyle.Bold, Theme.TextMuted, Theme.Card);
+            Label caption = CreateLabel(T(K.LogCaption), 8f, FontStyle.Bold, Theme.TextMuted, Theme.Card);
             caption.AutoSize = true;
             caption.Location = new Point(0, 3);
 
             _lnkClearLog = new LinkLabel();
-            _lnkClearLog.Text = "Очистить журнал";
-            _lnkClearLog.Font = new Font("Segoe UI", 8.25f);
+            _lnkClearLog.Text = T(K.ClearLog);
+            _lnkClearLog.Font = new Font(Localization.UiFontFamily, 8.25f);
             _lnkClearLog.AutoSize = true;
             _lnkClearLog.LinkColor = Theme.TextMuted;
             _lnkClearLog.ActiveLinkColor = Theme.Accent;
@@ -463,7 +468,7 @@ namespace ZeroProcess
             _rtbLog.BorderStyle = BorderStyle.None;
             _rtbLog.BackColor = Theme.Card;
             _rtbLog.ForeColor = Theme.LogText;
-            _rtbLog.Font = new Font("Segoe UI", 8.75f);
+            _rtbLog.Font = new Font(Localization.UiFontFamily, 8.75f);
             _rtbLog.ReadOnly = true;
             _rtbLog.DetectUrls = false;
             _rtbLog.WordWrap = true;
@@ -489,11 +494,11 @@ namespace ZeroProcess
             _busyIndicator.Size = new Size(96, 6);
             _busyIndicator.Visible = false;
 
-            _lblStatus = CreateLabel("Готово к работе", 8.25f, FontStyle.Regular, Theme.TextMuted, Theme.Background);
+            _lblStatus = CreateLabel(T(K.StatusReady), 8.25f, FontStyle.Regular, Theme.TextMuted, Theme.Background);
             _lblStatus.AutoSize = true;
             _lblStatus.Location = new Point(0, 3);
 
-            _lblFooterHint = CreateLabel("Все операции выполняются локально", 8.25f, FontStyle.Regular, Theme.TextDim, Theme.Background);
+            _lblFooterHint = CreateLabel(T(K.FooterHint), 8.25f, FontStyle.Regular, Theme.TextDim, Theme.Background);
             _lblFooterHint.AutoSize = true;
             _lblFooterHint.TextAlign = ContentAlignment.MiddleRight;
             _lblFooterHint.Location = new Point(600, 3);

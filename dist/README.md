@@ -1,54 +1,61 @@
-# Zero Process 1.0
+# Zero Process 1.1
 
-Портативный оптимизатор и очиститель памяти для Windows 10/11 (x64). Один файл `ZeroProcess.exe`, без установки, рекламы, сети и телеметрии.
+Portable memory optimizer and cleaner for Windows 10/11 (x64). One file, `ZeroProcess.exe`: no installation, ads, network access or telemetry. The interface is available in six languages: English, Russian, Spanish, German, French and Simplified Chinese.
 
-> **Честно о «чистке ОЗУ».** Windows сама управляет оперативной памятью: свободная RAM не «простаивает», а используется как кэш. Кнопка оптимизации сворачивает рабочие наборы процессов и очищает список ожидания (standby list) — это временно освобождает память, но при следующем обращении приложения загрузят данные с диска снова. Используйте оптимизацию при реальной нехватке памяти (тяжёлая игра, рендер, монтаж), а не по расписанию. Очистка временных файлов и корзины даёт уже реальную экономию места на диске.
+> **Honest note about “RAM cleaning”.** Windows manages memory on its own: free RAM is not wasted, it is used as a cache. The optimize button trims process working sets and clears the standby list, which frees memory temporarily — applications reload data from disk the next time they need it. Use optimization when memory is genuinely short (a heavy game, rendering, video editing), not on a schedule. Cleaning temporary files and the Recycle Bin delivers real disk space savings.
 
-## Что умеет
+## Interface languages
 
-- **Мониторинг памяти.** Показывает общий объём ОЗУ, использованную и доступную память, процент загрузки и индикатор. Данные обновляются каждые 1,5 секунды.
-- **Оптимизация памяти.** Сворачивает рабочие наборы процессов через `EmptyWorkingSet` и очищает список ожидания через `NtSetSystemInformation` (`SystemMemoryListInformation = 80`, `MemoryPurgeStandbyList = 4`). Процессы **не завершаются**, реестр, службы и файл подкачки **не изменяются**. Показывает, сколько памяти освобождено и сколько доступно до/после.
-- **Очистка файлов (по выбору):**
-  - **Временные файлы** — содержимое `%TEMP%`, `%LOCALAPPDATA%\Temp` и `%SystemRoot%\Temp`. Сами папки остаются; занятые файлы пропускаются.
-  - **Корзина** — на всех дисках, безвозвратно. По умолчанию флажок снят.
-  - **Кэш эскизов** — `%LOCALAPPDATA%\Microsoft\Windows\Explorer\thumbcache_*.db`; Windows пересоздаст его автоматически.
-  - **Отчёты об ошибках Windows** — содержимое `%ProgramData%\Microsoft\Windows\WER\{ReportArchive,ReportQueue,Temp}` и `%LOCALAPPDATA%\Microsoft\Windows\WER\{ReportArchive,ReportQueue,Temp}`.
-- **Оценка объёма** «Можно освободить: ≈ …» по выбранным категориям, кнопка «Пересчитать», подтверждение перед удалением.
-- **Журнал действий** с результатом по каждой категории и количеством пропущенных занятых файлов.
+- By default the app uses the Windows display language. If there is no translation for that language, the interface is in English.
+- Supported languages: English (`en`), Russian (`ru`), Spanish (`es`), German (`de`), French (`fr`), Simplified Chinese (`zh`).
+- To force a language, pass `--lang=xx` on the command line, for example `ZeroProcess.exe --lang=ru`, or set the `ZEROPROCESS_LANG` environment variable (`en`, `ru`, `es`, `de`, `fr`, `zh`).
 
-## Чего программа не делает
+## What it does
 
-- Не удаляет личные файлы, документы, загрузки, профили и кэши браузеров, установленные программы, драйверы, `Prefetch`.
-- Не «оптимизирует» реестр, не отключает службы и не меняет файл подкачки.
-- Не убивает процессы и не закрывает приложения.
-- Не работает по расписанию и не висит в фоне.
-- Не отправляет данные в интернет.
+- **Memory monitoring.** Shows total RAM, used and available memory, load percentage and a visual bar. Data refreshes every 1.5 seconds.
+- **Memory optimization.** Trims process working sets via `EmptyWorkingSet` and clears the standby list via `NtSetSystemInformation` (`SystemMemoryListInformation = 80`, `MemoryPurgeStandbyList = 4`). Processes are **not terminated**; the registry, services and page file are **not modified**. Shows how much memory was freed and the available memory before and after.
+- **File cleanup (selectable):**
+  - **Temporary files** — contents of `%TEMP%`, `%LOCALAPPDATA%\Temp` and `%SystemRoot%\Temp`. The folders themselves remain; files in use are skipped.
+  - **Recycle Bin** — on all drives, permanently. Unchecked by default.
+  - **Thumbnail cache** — `%LOCALAPPDATA%\Microsoft\Windows\Explorer\thumbcache_*.db`; Windows recreates it automatically.
+  - **Windows Error Reporting** — contents of `%ProgramData%\Microsoft\Windows\WER\{ReportArchive,ReportQueue,Temp}` and `%LOCALAPPDATA%\Microsoft\Windows\WER\{ReportArchive,ReportQueue,Temp}`.
+- **Size estimate** — “Can free: ≈ …” for the selected categories, a **Recalculate** button and a confirmation prompt before anything is deleted.
+- **Activity log** with per-category results and the number of skipped files that were in use.
+- **Six interface languages** that follow the Windows display language (see above).
 
-## Безопасность и ограничения
+## What it does not do
 
-- Для очистки списка ожидания, папки `Windows\Temp` и общих отчётов WER нужны права администратора, поэтому программа запрашивает повышение прав (UAC) при запуске.
-- При обходе папок символические ссылки, junction-папки и точки монтирования **не используются** — содержимое по ссылке не будет удалено. Дополнительно проверяется, что очистка не запущена для корня диска, папки Windows, System32 или профиля пользователя целиком.
-- Занятые другими процессами файлы пропускаются и учитываются в отчёте; удаление временных файлов и корзины необратимо.
-- Некоторые защищённые процессы (антивирусы, системные процессы) не сворачиваются — это нормально, они просто пропускаются.
-- После оптимизации памяти приложения при следующем переключении могут подгружаться чуть дольше. Это ожидаемое поведение: освобождённая RAM — это в основном кэш, который нужен для быстрого доступа.
-- Если памяти хронически не хватает: закройте лишние программы, проверьте автозагрузку (Диспетчер задач → Автозагрузка), добавьте планку ОЗУ или при необходимости увеличьте файл подкачки. Оптимизатор не заменяет ОЗУ.
-- Исполняемый файл не подписан сертификатом. Если вы передали его через интернет и SmartScreen предупреждает — это ожидаемо для самосборной утилиты; исходный код лежит рядом, программу можно собрать самостоятельно.
+- Does not delete personal files, documents, downloads, browser profiles or caches, installed programs, drivers or `Prefetch`.
+- Does not “clean” the registry, disable services or change the page file.
+- Does not kill processes or close applications.
+- Does not run on a schedule and does not stay in the background.
+- Does not send any data to the internet.
 
-## Запуск
+## Safety and limitations
 
-1. Запустите `dist\ZeroProcess.exe` (из папки `dist` можно скопировать весь комплект на флешку).
-2. Подтвердите запрос UAC.
-3. Требования: Windows 10/11 x64, .NET Framework 4.8 (входит в состав Windows 10/11; на старых сборках может понадобиться установка).
+- Clearing the standby list, the `Windows\Temp` folder and system-wide WER reports requires administrator rights, so the app requests elevation (UAC) at startup.
+- When walking folders, symbolic links, junction folders and mount points are **not followed** — nothing behind a link is deleted. The app also checks that cleanup is never run against a drive root, the Windows folder, System32 or an entire user profile.
+- Files locked by other processes are skipped and counted in the report; deleting temporary files and emptying the Recycle Bin is irreversible.
+- Some protected processes (antivirus, system processes) cannot be trimmed — that is normal, they are simply skipped.
+- After memory optimization, apps may take slightly longer to load the next time you switch to them. This is expected: the freed RAM is mostly cache that speeds up access.
+- If you are chronically short on memory: close extra programs, review startup apps (Task Manager → Startup apps), add another RAM module or increase the page file if needed. An optimizer is not a substitute for RAM.
+- The executable is not signed with a certificate. If SmartScreen warns you after downloading it over the internet, that is expected for a self-built utility; the source code is available in the repository, so you can build it yourself.
 
-Порядок работы:
+## Running
 
-- **«Оптимизировать память»** — нажмите один раз; через 1–2 секунды появится результат в карточке и в журнале. Повторять часто не нужно.
-- **«Очистить выбранное»** — отметьте категории, при необходимости нажмите «Пересчитать», затем «Очистить выбранное» и подтвердите. Флажок «Корзина» включайте только если готовы безвозвратно её очистить.
-- **«Очистить журнал»** — убирает записи из нижней панели (на работу программы не влияет).
+1. Run `ZeroProcess.exe` (you can copy this folder to a USB drive).
+2. Confirm the UAC prompt.
+3. Requirements: Windows 10/11 x64, .NET Framework 4.8 (included in Windows 10/11; older builds may need it installed).
 
-## Сборка вручную
+How to use:
 
-Нужны Windows 10/11 x64, .NET Framework 4.x (компилятор `csc.exe` из `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`) и PowerShell. Visual Studio не требуется. Из корня проекта:
+- **Optimize memory** — click once; the result appears in the card and in the log after 1–2 seconds. No need to repeat it often.
+- **Clean selected** — tick the categories, click **Recalculate** if you want a fresh estimate, then click **Clean selected** and confirm. Enable the Recycle Bin checkbox only if you are ready to empty it permanently.
+- **Clear log** — removes entries from the bottom panel (does not affect how the app works).
+
+## Build from source
+
+Requirements: Windows 10/11 x64, .NET Framework 4.x (`csc.exe` from `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`) and PowerShell. Visual Studio is not required. From the repository root:
 
 ```powershell
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
@@ -56,54 +63,28 @@ $src = Get-ChildItem .\src -Filter *.cs | ForEach-Object { $_.FullName }
 & $csc /nologo /target:winexe /platform:x64 /codepage:65001 /warn:4 `
   /out:dist\ZeroProcess.exe /win32manifest:app.manifest /win32icon:assets\app.ico `
   /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll $src
-Copy-Item .\README.md .\dist\README.md -Force
 ```
 
-Исходник автотестов лежит в `tests\ZeroProcessTests.cs`. Он собирается как консольный exe (`/target:exe`) со ссылками на `dist\ZeroProcess.exe`, `System.Windows.Forms.dll`, `System.Drawing.dll` и `Microsoft.VisualBasic.dll`. Тесты проверяют API памяти и привилегий, безопасную очистку песочницы (read-only и скрытые файлы, занятый файл, junction), оценку объёма, цикл корзины только со своим файлом (если корзина пуста) и компоновку интерфейса.
+The repository is <https://github.com/damirbloxruss2014-wq/Zero-Process>.
 
-Структура проекта:
+## Other tools worth using
 
-```
-src\
-  Program.cs               точка входа, защита от второго запуска
-  MainForm.cs              построение интерфейса
-  MainForm.Actions.cs      обработчики, журнал, форматирование
-  Controls.cs              карточки, кнопки, индикатор памяти
-  ThemedControls.cs        флажки, бегущий индикатор
-  Theme.cs                 палитра
-  NativeMethods.cs         P/Invoke, привилегии, память, корзина
-  MemoryOptimizer.cs       оптимизация RAM
-  DiskCleaner.cs           оценка и очистка файлов
-  AssemblyInfo.cs          сведения о сборке
-app.manifest               манифест (requireAdministrator, DPI, Windows 10/11)
-assets\app.ico             иконка
-tests\ZeroProcessTests.cs  автотесты
-tools\make-icon.ps1        генерация иконки
-tools\asInvoker.manifest   тестовый манифест без UAC (только для отладки)
-tools\screenshot-test.ps1  помощник для скриншотов (только для отладки)
-README.md                  этот файл
-dist\ZeroProcess.exe       готовая программа
-dist\README.md             инструкция рядом с программой
-```
-
-## Рекомендации: чем ещё пользоваться
-
-| Инструмент | Что это | Когда полезен |
+| Tool | What it is | When it helps |
 |---|---|---|
-| **Встроенные средства Windows** | Параметры → Система → Хранилище → Очистка рекомендаций / Storage Sense; «Дисковая очистка» (`cleanmgr`); Диспетчер задач → Автозагрузка | Базовая и самая безопасная гигиена: временные файлы, крупные файлы, автозагрузка. Начните с них. |
-| **[Microsoft PC Manager](https://pcmanager.microsoft.com)** | Официальная бесплатная утилита Microsoft (есть в Microsoft Store) | Если хочется «одну кнопку»: Boost освобождает память и чистит временные файлы, есть управление автозагрузкой и Storage Sense. Учтите, что Boost может закрывать фоновые приложения — проверяйте, что именно он завершает. |
-| **[Sysinternals RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap)** | Официальная бесплатная утилита Microsoft для детального анализа физической памяти | Когда нужно понять, куда ушла RAM, и вручную выполнить `Empty → Empty Standby List` или `Empty Working Sets`. Это инструмент диагностики для опытных пользователей, а не «ускоритель» на каждый день. |
-| **[BleachBit](https://www.bleachbit.org)** | Бесплатный очиститель диска с открытым исходным кодом (GPLv3), без рекламы и платных ограничений | Когда нужно глубже почистить кэши браузеров и приложений, логи, историю. Осторожно с галочками: часть из них удаляет историю, пароли и данные сеансов, а Shred необратим. |
+| **Built-in Windows tools** | Settings → System → Storage → Storage Sense / Cleanup recommendations; Disk Cleanup (`cleanmgr`); Task Manager → Startup apps | Basic, safest hygiene: temporary files, large files, startup apps. Start here. |
+| **[Microsoft PC Manager](https://pcmanager.microsoft.com)** | Official free Microsoft utility (also in the Microsoft Store) | If you want a “one button” experience: Boost frees memory and cleans temporary files, plus startup app and Storage Sense controls. Note that Boost may close background apps — check what it terminates. |
+| **[Sysinternals RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap)** | Official free Microsoft utility for detailed physical memory analysis | When you need to understand where RAM went and manually run `Empty → Empty Standby List` or `Empty Working Sets`. A diagnostic tool for advanced users, not an everyday “booster”. |
+| **[BleachBit](https://www.bleachbit.org)** | Free open-source disk cleaner (GPLv3) without ads or paid limits | When you need deeper cleaning of browser and app caches, logs and history. Be careful with the checkboxes: some remove history, passwords and session data, and Shred is irreversible. |
 
-Чего лучше избегать: «бустеров» с навязчивой рекламой и подписками, «чистильщиков реестра», твикеров, отключающих службы и файл подкачки, а также фоновых «освободителей памяти», которые каждую минуту сворачивают ваши приложения — обычно это только вредит отзывчивости системы. **Zero Process** — простая портативная альтернатива для двух конкретных задач (временно освободить RAM и безопасно убрать базовый мусор), но он не заменяет перечисленные инструменты.
+What to avoid: “boosters” with pushy ads and subscriptions, “registry cleaners”, tweakers that disable services and the page file, and background “memory liberators” that trim your apps every minute — they usually only hurt system responsiveness. **Zero Process** is a simple portable alternative for two specific jobs (temporarily free RAM and safely remove basic junk), but it does not replace the tools listed above.
 
-## Обратная связь
+## Feedback
 
-- Почта: <zeroprocessfaq@gmail.com> — сообщите об ошибке, задайте вопрос или предложите идею.
+- Email: <zeroprocessfaq@gmail.com> — report a bug, ask a question or suggest an idea.
 - GitHub Issues: <https://github.com/damirbloxruss2014-wq/Zero-Process/issues>
 
-## Исходный код и лицензия
+## Source code and license
 
-- Исходный код открыт на GitHub: <https://github.com/damirbloxruss2014-wq/Zero-Process>
-- Лицензия: MIT — программу можно свободно использовать, изменять и распространять при сохранении уведомления об авторских правах.
-- Проверить целостность `ZeroProcess.exe` можно по SHA-256: `CAECE21F9FAB1298DF52E51A7A1DDE998AF1253D0E3A218E5316FDA14D5C91FB`.
+- Source code on GitHub: <https://github.com/damirbloxruss2014-wq/Zero-Process>
+- License: MIT — you can freely use, modify and redistribute the program as long as the copyright notice is preserved.
+- Verify the integrity of `ZeroProcess.exe` (v1.1.0) with SHA-256: `CC164F8F8B663FB1549FACBABFC3EEACD6D951F7D0A3DCFD14A67583273F73B9`.

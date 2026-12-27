@@ -185,7 +185,7 @@ namespace ZeroProcess
             {
                 // Ниже вернём код NTSTATUS.
             }
-            return string.Format("код NTSTATUS 0x{0:X8}", status);
+            return Localization.F(K.ErrNtStatus, status);
         }
     }
 }

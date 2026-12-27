@@ -63,7 +63,7 @@ namespace ZeroProcess
             FlatStyle = FlatStyle.Flat;
             FlatAppearance.BorderSize = 0;
             UseMnemonic = false;
-            Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            Font = new Font(Localization.UiFontFamily, 9.5f, FontStyle.Bold);
             Cursor = Cursors.Hand;
             CornerRadius = 8;
 

@@ -11,6 +11,7 @@ namespace ZeroProcess
         public int ProcessesTrimmed { get; set; }
         public int ProcessesSkipped { get; set; }
         public bool StandbyListPurged { get; set; }
+        public bool StandbyRequiresAdmin { get; set; }
         public int StandbyStatus { get; set; }
         public string StandbyError { get; set; }
 
@@ -80,8 +81,9 @@ namespace ZeroProcess
             if (!profilePrivilege)
             {
                 result.StandbyListPurged = false;
+                result.StandbyRequiresAdmin = true;
                 result.StandbyStatus = unchecked((int)0xC0000061);
-                result.StandbyError = "нет привилегии SeProfileSingleProcessPrivilege (запустите программу от имени администратора)";
+                result.StandbyError = Localization.T(K.ErrStandbyNoAdmin);
             }
             else
             {

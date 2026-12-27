@@ -1,139 +1,202 @@
-# Сайт Zero Process
+# Zero Process website
 
-Адрес сайта: <https://zeroprocess.zero-process.workers.dev/>
+Live site: <https://zeroprocess.zero-process.workers.dev/>
 
-Исходный код программы и сайта: <https://github.com/damirbloxruss2014-wq/Zero-Process> (лицензия MIT).
+Source code of the app and the site: <https://github.com/damirbloxruss2014-wq/Zero-Process> (MIT license).
 
-Обратная связь: <zeroprocessfaq@gmail.com>.
+Feedback: <zeroprocessfaq@gmail.com>.
 
-Полностью статический сайт-каталог проектов: HTML + CSS + один JS-файл с данными. Без сборки, фреймворков, внешних шрифтов, CDN, аналитики и cookies. Иконки (логотип, favicon и иконка проекта) встроены прямо в `index.html` и `projects.js` как `data:image/svg+xml;base64,...`, поэтому для сайта достаточно нескольких файлов.
+A fully static project catalog: HTML + CSS + two JavaScript files. No build step, frameworks, external fonts, CDN, analytics or cookies. Icons (logo, favicon and the project icon) are inlined into `index.html` and `projects.js` as `data:image/svg+xml;base64,...`, so the site needs only a handful of files.
 
-Папка `site` самодостаточна: именно её содержимое нужно загружать на хостинг. Файл `README.md` на хостинге не нужен.
+The `site` folder is self-contained: its contents are exactly what gets uploaded to the hosting. `README.md` is not needed on the hosting.
 
-## Как посмотреть локально
+## The site is localized
 
-Из папки `site`:
+The site is available in six languages: English, Russian, Spanish, German, French and Simplified Chinese.
+
+- **English is the default.** On first visit the site tries the browser language; if there is no translation for it, English is shown.
+- The language switcher is in the header (a `<select id="lang-select">`). The choice is saved in `localStorage` under `zp-lang`.
+- You can also link to a language directly: `?lang=ru`, `?lang=de`, `?lang=zh` and so on. A valid `?lang=` value takes priority and is saved.
+- On every switch the site updates the static texts, project cards, the open project window, `<html lang>`, `document.title`, the meta description and the Open Graph tags.
+
+Where everything lives:
+
+- `projects.js` → `SITE_LANGS` — the list of languages (`code`, native `name`, `htmlLang`, `ogLocale`).
+- `projects.js` → `SITE_UI.en`, `.ru`, `.es`, `.de`, `.fr`, `.zh` — interface strings, flat keys such as `"hero.title"`.
+- `projects.js` → `SITE_PROJECTS[].content.en`, `.ru`, ... — per-language project content.
+- `index.html` — the English default markup with `data-i18n`, `data-i18n-html` and `data-i18n-attr` hooks; `app.js` fills them in at load time.
+- `app.js` — picks the language, renders the cards and the "Details" window, handles the modal, the screenshot gallery, the hash copy button and the events.
+
+Strings with HTML (links, `<code>`, `<strong>`, `<span class="gradient-text">`) are used on purpose and come from `projects.js` written by the site author. Do not put user input into them.
+
+### Adding or editing a translation
+
+1. Pick a key from `SITE_UI.en` in `projects.js` and add the same key to the other language objects. Every language should have the same set of keys; a missing key silently falls back to English.
+2. Keep placeholders such as `{name}` and `{size}` intact — `app.js` substitutes them in `card.downloadAria`, `modal.download` and `shot.alt`.
+3. Add the language object to `SITE_PROJECTS[i].content` (category, tagline, summary, description, features, meta, sizeLabel, sections, note, screenshotAlt). If a translation is missing, the card shows the English version.
+4. To add a completely new language: add an entry to `SITE_LANGS`, a dictionary `SITE_UI.<code>`, and `content.<code>` for every project. Add the code to `screenshots.order` if you have a localized screenshot for it (otherwise the gallery falls back to the first available language).
+
+## View locally
+
+From the `site` folder:
 
 ```powershell
-cd "<папка проекта>\site"
+cd "<project folder>\site"
 python -m http.server 8000
 ```
 
-Затем открыть в браузере `http://localhost:8000/`.
+Then open `http://localhost:8000/` in a browser. Try the language switcher and `http://localhost:8000/?lang=zh`.
 
-Можно открыть и просто `index.html` двойным кликом — сайт работает и так.
+You can also double-click `index.html`; the site works from `file://` as well.
 
-## Что внутри
+## What is inside
 
 ```
 site\
-  index.html                                главная страница
-  styles.css                                оформление (тёмная тема в стиле приложения)
-  projects.js                               список проектов — сюда добавляются новые
-  app.js                                    отрисовка карточек и окно «Подробнее»
-  robots.txt                                правила для поисковых роботов
-  sitemap.xml                               карта сайта
-  screenshot.png                            скриншот главного окна Zero Process для окна «Подробнее»
-  ZeroProcess-1.0.0-win64-portable.zip      архив для скачивания
-  README.md                                 этот файл (на хостинг не нужен)
+  index.html                            home page (English default + i18n hooks)
+  styles.css                            styling (dark theme matching the app)
+  projects.js                           languages, interface translations and projects
+  app.js                                rendering, language switcher, modal, screenshot gallery
+  robots.txt                            crawler rules
+  sitemap.xml                           sitemap
+  screenshots.png                       sprite with six localized app screenshots (3 × 2 grid)
+  ZeroProcess-1.1.0-win64-portable.zip  download archive
+  README.md                             this file (not needed on the hosting)
 ```
 
-Исходники SVG-иконок лежат в `..\assets\` (`logo.svg`, `favicon.svg`, `zero-process.svg`). Они уже встроены в `index.html` и `projects.js`; отдельно загружать их на хостинг не нужно.
+All eight files except `README.md` form the deployable set. `screenshots.png` is 2808 × 1358 px: six 936 × 679 screenshots in row-major order `en, ru, es, de, fr, zh`. The individual PNGs live in `..\docs\screenshots\` (`main.png` for English, `main-<lang>.png` for the rest).
 
-## Как добавить новый проект
+The SVG icon sources are in `..\assets\` (`logo.svg`, `favicon.svg`, `zero-process.svg`). They are already inlined into `index.html` and `projects.js`; there is no need to upload them separately.
 
-1. Положите архив с программой в `site\` (рядом с `index.html`).
-   - Если обновляете существующий проект — замените старый архив новым файлом и обновите его имя в `projects.js`, если оно изменилось.
-2. Подготовьте иконку:
-   - проще всего встроить её как data-URI: `data:image/svg+xml;base64,...` (base64 от содержимого SVG) или `data:image/png;base64,...`;
-   - либо положите файл иконки рядом с `index.html` и укажите его имя в поле `icon`.
-3. Если хотите показать скриншот в окне «Подробнее», положите файл скриншота (PNG/JPG, лучше до 200–300 КБ) в `site\` и укажите его имя в поле `screenshot`, а описание — в `screenshotAlt`.
-4. Откройте `projects.js` и добавьте в массив `SITE_PROJECTS` новый объект по образцу `zero-process`:
+## Adding a new project
+
+1. Put the program archive into `site\` (next to `index.html`).
+   - If you update an existing project, replace the old archive with the new file and update `fileName`, `downloadUrl` and `content.*.sizeLabel` / `meta` in `projects.js`.
+2. Prepare an icon:
+   - the easiest way is a data URI: `data:image/svg+xml;base64,...` (base64 of the SVG) or `data:image/png;base64,...`;
+   - or put an icon file next to `index.html` and use its name in the `icon` field.
+3. If you want screenshots in the "Details" window, either:
+   - put one or more images in `site\` and use the single-screenshot field `screenshot: "my-project.png"` with `screenshotAlt` in each language; or
+   - build a sprite (same-sized localized screenshots in a grid) and use the localized gallery:
+     ```js
+     screenshots: {
+       sprite: "my-project-shots.png",
+       cols: 3,
+       rows: 2,
+       order: ["en", "ru", "es", "de", "fr", "zh"] // row-major order
+     }
+     ```
+     `app.js` shows the region for the current site language and adds language tabs under the image.
+4. Open `projects.js` and add a new object to `SITE_PROJECTS`, following the `zero-process` example:
 
 ```js
 {
   id: "my-project",
   name: "My Project",
-  tagline: "Короткая подпись под названием",
   version: "1.0.0",
-  category: "Категория",
-  icon: "my-project.svg", // или data:image/svg+xml;base64,...
-  summary: "Пара предложений для карточки.",
-  description: "Полное описание для окна «Подробнее».",
-  features: [
-    "Первая особенность",
-    "Вторая особенность",
-    "Третья особенность"
-  ],
-  meta: ["Windows 10/11 x64", "Архив 2 МБ", "Без установки"],
+  icon: "my-project.svg", // or data:image/svg+xml;base64,...
   platforms: ["Windows 10/11 x64"],
-  sizeLabel: "2 МБ",
   fileName: "MyProject-1.0.0-win64-portable.zip",
   downloadUrl: "MyProject-1.0.0-win64-portable.zip",
-  repoUrl: "https://github.com/пользователь/репозиторий", // необязательно: кнопка «Исходный код на GitHub» в окне «Подробнее»
-  screenshot: "my-project.png", // необязательно: скриншот в окне «Подробнее»
-  screenshotAlt: "Главное окно My Project",
+  repoUrl: "https://github.com/user/repository", // optional: "Source code on GitHub" button
+  screenshot: "my-project.png",                  // optional single screenshot
   exeName: "MyProject.exe",
-  sha256: "КОНТРОЛЬНАЯ_СУММА_EXE",
-  sections: [
-    { title: "Что умеет", items: ["Пункт 1", "Пункт 2"] },
-    { title: "Безопасность", items: ["Пункт 1", "Пункт 2"] },
-    { title: "Системные требования", items: ["Windows 10/11 x64"] }
-  ],
-  note: "Необязательное важное примечание."
+  sha256: "EXE_SHA256_CHECKSUM",                // optional
+  content: {
+    en: {
+      category: "Category",
+      tagline: "Short line under the name",
+      summary: "A sentence or two for the card.",
+      description: "Full description for the Details window.",
+      features: ["First feature", "Second feature", "Third feature"],
+      meta: ["Windows 10/11 x64", "2 MB archive", "No installation"],
+      sizeLabel: "2 MB",
+      sections: [
+        { title: "What it does", items: ["Item 1", "Item 2"] },
+        { title: "Safety", items: ["Item 1", "Item 2"] },
+        { title: "System requirements", items: ["Windows 10/11 x64"] }
+      ],
+      note: "Optional important note.",
+      screenshotAlt: "My Project main window"
+    }
+    // ru, es, de, fr, zh — same structure; missing languages fall back to en
+  }
 }
 ```
 
-5. Обновите страницу. Карточка появится в каталоге автоматически, рядом с ней останется карточка-заглушка для будущих проектов.
+5. Reload the page. The card appears in the catalog automatically, next to the placeholder card for future projects.
 
-Контрольную сумму SHA-256 для EXE можно получить в PowerShell:
+The SHA-256 checksum of the EXE can be obtained in PowerShell:
 
 ```powershell
 Get-FileHash ".\dist\ZeroProcess.exe" -Algorithm SHA256
 ```
 
-Имя файла EXE внутри архива должно совпадать с полем `exeName` — оно нужно только для подписи в окне «Подробнее».
+The EXE name inside the archive should match the `exeName` field — it is only used as the caption in the "Details" window.
 
-## Как обновить сайт на Cloudflare
+### Rebuilding the screenshot sprite
 
-Сайт опубликован как Worker со статическими файлами на бесплатном тарифе:
+From the repository root, after taking new screenshots into `docs\screenshots\` (`main.png` for English and `main-<lang>.png` for the others):
 
-- адрес: <https://zeroprocess.zero-process.workers.dev/>
-- панель: <https://dash.cloudflare.com> → **Workers & Pages** → **zeroprocess**
-- статические запросы для такого Worker не тарифицируются (см. подсказку в разделе Metrics).
+```powershell
+Add-Type -AssemblyName System.Drawing
+$order = @('en', 'ru', 'es', 'de', 'fr', 'zh')
+$w = 936; $h = 679; $cols = 3; $rows = 2
+$sprite = New-Object System.Drawing.Bitmap(($w * $cols), ($h * $rows))
+$g = [System.Drawing.Graphics]::FromImage($sprite)
+for ($i = 0; $i -lt $order.Count; $i++) {
+  $lang = $order[$i]
+  $file = if ($lang -eq 'en') { 'main.png' } else { "main-$lang.png" }
+  $img = [System.Drawing.Image]::FromFile((Join-Path 'docs\screenshots' $file))
+  $g.DrawImage($img, ($i % $cols) * $w, [math]::Floor($i / $cols) * $h, $w, $h)
+  $img.Dispose()
+}
+$g.Dispose()
+$sprite.Save('site\screenshots.png', [System.Drawing.Imaging.ImageFormat]::Png)
+$sprite.Dispose()
+```
 
-Порядок обновления:
+## Updating the site on Cloudflare
 
-1. Внесите изменения в файлы папки `site`, проверьте локально.
-2. В панели Cloudflare откройте **zeroprocess** → **New deployment**.
-3. Загрузите **полный набор файлов сайта** (без `README.md`):
-   - либо перетащите папку `site` целиком в окно загрузки в своём браузере (Chrome/Edge);
-   - либо нажмите **file** и выберите все файлы сайта, кроме `README.md`.
-4. Дождитесь загрузки и нажмите **Deploy**.
-5. Через несколько секунд обновлённый сайт будет доступен по адресу. Проверьте главную страницу и скачивание архива (лучше с очисткой кэша: `Ctrl+F5`).
+The site is published as a Worker with static assets on the free plan:
 
-Загружайте именно полный набор файлов: новый деплой заменяет содержимое сайта целиком.
+- address: <https://zeroprocess.zero-process.workers.dev/>
+- dashboard: <https://dash.cloudflare.com> → **Workers & Pages** → **zeroprocess**
+- static requests for this Worker are not billed (see the note in the Metrics section).
 
-## Другие бесплатные варианты (если понадобятся)
+Deployment steps:
 
-- **Netlify Drop** — <https://app.netlify.com/drop>: перетащить папку `site` в окно браузера, получится адрес вида `https://имя.netlify.app`.
-- **GitHub Pages** — загрузить содержимое `site` в публичный репозиторий, затем **Settings → Pages → Deploy from a branch → main → / (root)**; адрес `https://логин.github.io/репозиторий/`.
-- **Cloudflare Pages** — в панели Cloudflare: **Workers & Pages → Create → Pages → Upload assets**.
+1. Make the changes in `site`, test locally in all languages.
+2. In the Cloudflare dashboard open **zeroprocess** → **New deployment**.
+3. Upload the **complete set of site files** (without `README.md`):
+   - either drag the whole `site` folder into the upload area in your browser (Chrome/Edge);
+   - or click **file** (or the upload area) and select all site files except `README.md`.
+4. Wait for the upload and click **Deploy**.
+5. After a few seconds the updated site is live. Check the home page, the language switcher, the screenshot gallery and the archive download (use `Ctrl+F5` to bypass the cache).
 
-## Свой домен
+Always upload the complete set: a new deployment replaces the site contents entirely.
 
-Домен можно купить отдельно (обычно это платно, цена зависит от зоны) и подключить в панели Cloudflare: **zeroprocess → Settings → Domains & Routes → Add custom domain**. Сам хостинг и HTTPS-сертификат остаются бесплатными. Пока домена нет, адреса `*.workers.dev` полностью достаточно.
+## Other free options (if ever needed)
 
-Если адрес сайта меняется (подключаете свой домен), обновите ссылки на новый адрес в:
+- **Netlify Drop** — <https://app.netlify.com/drop>: drag the `site` folder into the browser, you get an address like `https://name.netlify.app`.
+- **GitHub Pages** — push the contents of `site` to a public repository, then **Settings → Pages → Deploy from a branch → main → / (root)**; the address will be `https://login.github.io/repository/`.
+- **Cloudflare Pages** — in the Cloudflare dashboard: **Workers & Pages → Create → Pages → Upload assets**.
 
-- `index.html` — `canonical` и `og:url`;
-- `robots.txt` — строка `Sitemap:`;
-- `sitemap.xml` — тег `<loc>`.
+## Custom domain
 
-## Заметки
+A domain can be bought separately (usually paid, the price depends on the zone) and connected in the Cloudflare dashboard: **zeroprocess → Settings → Domains & Routes → Add custom domain**. The hosting itself and the HTTPS certificate stay free. Until you have a domain, the `*.workers.dev` address is more than enough.
 
-- Никаких секретов и ключей в файлах сайта нет.
-- Обратная связь: `zeroprocessfaq@gmail.com` — ссылки `mailto:` есть в `index.html` (подвал и FAQ) и в `app.js` (константа `FEEDBACK_EMAIL` в начале файла).
-- Сайт не использует базу данных и серверный код: всё лежит в `site`.
-- Внешних шрифтов, CDN, трекеров и рекламных скриптов нет.
-- Если появятся большие архивы (десятки-сотни мегабайт), храните их на GitHub Releases или в облаке, а в `projects.js` укажите прямую ссылку в `downloadUrl`.
+If the site address changes (when connecting a custom domain), update the links in:
+
+- `index.html` — `canonical` and `og:url`;
+- `robots.txt` — the `Sitemap:` line;
+- `sitemap.xml` — the `<loc>` tag.
+
+## Notes
+
+- There are no secrets or keys in the site files.
+- Feedback: `zeroprocessfaq@gmail.com` — `mailto:` links are in `index.html` (footer and FAQ), in `projects.js` (FAQ answers and modal feedback strings) and in `app.js` (`FEEDBACK_EMAIL` constant at the top).
+- The site uses no database and no server-side code: everything lives in `site`.
+- No external fonts, CDNs, trackers or ad scripts.
+- The only browser storage is the `zp-lang` key in `localStorage`, which remembers the chosen language.
+- If large archives appear later (tens or hundreds of megabytes), host them on GitHub Releases or another file host and put the direct URL into `downloadUrl` in `projects.js`.

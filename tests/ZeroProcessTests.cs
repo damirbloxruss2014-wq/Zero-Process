@@ -30,6 +30,7 @@ internal static class ZeroProcessTests
         Run("Locked file is skipped", TestLockedFile);
         Run("Recycle bin empty-clean", TestEmptyRecycleBinIfEmpty);
         Run("Recycle bin round-trip (own file only)", TestRecycleBinRoundTrip);
+        Run("Localization dictionaries", TestLocalization);
         Run("UI layout smoke test", TestUiLayout);
 
         Console.WriteLine();
@@ -447,51 +448,130 @@ internal static class ZeroProcessTests
         Assert(optimizeButton.Right <= optimizeButton.Parent.ClientSize.Width, "optimize button goes outside the card");
     }
 
+    private static int CountPlaceholders(string text)
+    {
+        int count = 0;
+        for (int i = 0; i < text.Length - 1; i++)
+        {
+            if (text[i] == '{' && text[i + 1] >= '0' && text[i + 1] <= '9')
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static void TestLocalization()
+    {
+        string[] keys = Localization.AllKeys();
+        Assert(keys.Length > 50, "unexpectedly few localization keys: " + keys.Length);
+
+        System.Collections.Generic.Dictionary<string, string> english = Localization.DictionaryFor("en");
+        foreach (string key in keys)
+        {
+            Assert(english.ContainsKey(key), "English dictionary is missing key " + key);
+            string enText = english[key];
+            Assert(!string.IsNullOrEmpty(enText), "English text is empty for " + key);
+            int expectedPlaceholders = CountPlaceholders(enText);
+
+            foreach (string code in Localization.Supported)
+            {
+                System.Collections.Generic.Dictionary<string, string> dictionary = Localization.DictionaryFor(code);
+                Assert(dictionary.ContainsKey(key), code + " dictionary is missing key " + key);
+                string text = dictionary[key];
+                Assert(!string.IsNullOrEmpty(text), code + " text is empty for " + key);
+                Assert(CountPlaceholders(text) == expectedPlaceholders,
+                    code + " placeholder count differs for " + key + ": " + text);
+            }
+        }
+
+        Assert(Localization.Normalize("ru-RU") == "ru", "ru-RU should map to ru");
+        Assert(Localization.Normalize("de-AT") == "de", "de-AT should map to de");
+        Assert(Localization.Normalize("pt-BR") == "en", "unsupported language should fall back to en");
+        Assert(Localization.Normalize(null) == "en", "null language should fall back to en");
+
+        Localization.SetLanguage("de");
+        Assert(Localization.T(K.FooterHint) == "Alle Vorgänge laufen lokal", "SetLanguage(de) did not switch strings");
+        Assert(Localization.Culture.Name == "de-DE", "SetLanguage(de) did not switch culture");
+        Localization.SetLanguage("en-US");
+        Console.WriteLine("       languages checked: " + string.Join(", ", Localization.Supported));
+    }
+
     private static void TestUiLayout()
     {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        using (MainForm form = new MainForm())
+
+        string[] languages = Localization.Supported;
+        for (int languageIndex = 0; languageIndex < languages.Length; languageIndex++)
         {
-            form.Show();
-            Pump(900);
+            string language = languages[languageIndex];
+            Localization.SetLanguage(language);
 
-            CheckLayout(form);
+            using (MainForm form = new MainForm())
+            {
+                form.Show();
+                Pump(700);
 
-            Label total = (Label)GetField(form, "_lblTotalValue");
-            Label load = (Label)GetField(form, "_lblLoadValue");
-            Label estimate = (Label)GetField(form, "_lblEstimate");
-            RichTextBox log = (RichTextBox)GetField(form, "_rtbLog");
-            Assert(total.Text.Contains("ГБ") || total.Text.Contains("МБ"), "total memory label is not populated: " + total.Text);
-            Assert(load.Text.EndsWith("%"), "load percentage label is not populated: " + load.Text);
-            Assert(log.TextLength > 0, "log is empty after startup");
-            Assert(log.Text.Contains("Zero Process"), "startup message is missing in the log");
+                CheckLayout(form);
 
-            // Ручной пересчёт оценки (только чтение файловой системы).
-            RoundedButton refresh = (RoundedButton)GetField(form, "_btnRefreshEstimate");
-            refresh.PerformClick();
-            Pump(1600);
-            Assert(log.Text.Contains("Оценка объёма обновлена"), "manual estimate refresh did not finish");
+                Label total = (Label)GetField(form, "_lblTotalValue");
+                Label load = (Label)GetField(form, "_lblLoadValue");
+                Label estimate = (Label)GetField(form, "_lblEstimate");
+                RichTextBox log = (RichTextBox)GetField(form, "_rtbLog");
+                string unitGb = Localization.T(K.UnitGB);
+                string unitMb = Localization.T(K.UnitMB);
+                Assert(total.Text.Contains(unitGb) || total.Text.Contains(unitMb),
+                    language + ": total memory label is not populated: " + total.Text);
+                Assert(load.Text.EndsWith("%"), language + ": load percentage label is not populated: " + load.Text);
+                Assert(log.TextLength > 0, language + ": log is empty after startup");
+                Assert(log.Text.Contains("Zero Process"), language + ": startup message is missing in the log");
 
-            // Переключение флажка должно менять подпись оценки.
-            ThemedCheckBox recycle = (ThemedCheckBox)GetField(form, "_chkRecycle");
-            recycle.Checked = true;
-            Pump(80);
-            Assert(estimate.Text.StartsWith("Можно освободить", StringComparison.Ordinal),
-                "estimate label did not react to the checkbox: " + estimate.Text);
-            recycle.Checked = false;
-            Pump(80);
+                // Ручной пересчёт оценки (только чтение файловой системы).
+                if (languageIndex == 0)
+                {
+                    RoundedButton refresh = (RoundedButton)GetField(form, "_btnRefreshEstimate");
+                    refresh.PerformClick();
+                    Pump(1600);
+                    string updated = Localization.T(K.EstimateUpdated);
+                    string updatedFreed = Localization.T(K.EstimateUpdatedFreed);
+                    int brace = updatedFreed.IndexOf('{');
+                    if (brace > 0)
+                    {
+                        updatedFreed = updatedFreed.Substring(0, brace);
+                    }
+                    Assert(log.Text.Contains(updated) || log.Text.Contains(updatedFreed),
+                        language + ": manual estimate refresh did not finish");
+                }
 
-            form.ClientSize = new Size(884, 621);
-            Pump(250);
-            CheckLayout(form);
+                // Переключение флажка должно менять подпись оценки.
+                ThemedCheckBox recycle = (ThemedCheckBox)GetField(form, "_chkRecycle");
+                recycle.Checked = true;
+                Pump(80);
+                string prompt = Localization.T(K.EstimateCanFree);
+                int promptBrace = prompt.IndexOf('{');
+                if (promptBrace > 0)
+                {
+                    prompt = prompt.Substring(0, promptBrace);
+                }
+                Assert(estimate.Text.StartsWith(prompt, StringComparison.Ordinal),
+                    language + ": estimate label did not react to the checkbox: " + estimate.Text);
+                recycle.Checked = false;
+                Pump(80);
 
-            form.ClientSize = new Size(1100, 760);
-            Pump(250);
-            CheckLayout(form);
+                form.ClientSize = new Size(884, 621);
+                Pump(200);
+                CheckLayout(form);
 
-            form.Close();
-            Pump(100);
+                form.ClientSize = new Size(1100, 760);
+                Pump(200);
+                CheckLayout(form);
+
+                form.Close();
+                Pump(80);
+            }
         }
+
+        Localization.SetLanguage("en");
     }
 }
