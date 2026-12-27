@@ -8,6 +8,7 @@
   var modalContent = document.getElementById('modal-content');
   var modalDialog = modal ? modal.querySelector('.modal-dialog') : null;
   var lastFocused = null;
+  var FEEDBACK_EMAIL = 'zeroprocessfaq@gmail.com';
 
   var ICON_PATHS = {
     download: '<path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/>',
@@ -138,6 +139,10 @@
       ? '<a class="btn btn-ghost" href="' + esc(project.repoUrl) + '" target="_blank" rel="noopener noreferrer">' + icon('github', 17) + 'Исходный код на GitHub</a>'
       : '';
 
+    var screenshot = project.screenshot
+      ? '<figure class="modal-shot"><a href="' + esc(project.screenshot) + '" target="_blank" rel="noopener" title="Открыть скриншот в новой вкладке"><img src="' + esc(project.screenshot) + '" alt="' + esc(project.screenshotAlt || ('Скриншот ' + project.name)) + '" width="936" height="679" loading="lazy"></a></figure>'
+      : '';
+
     return [
       '<div class="modal-head">',
         '<div class="modal-icon"><img src="' + esc(project.icon) + '" alt="" width="64" height="64"></div>',
@@ -148,6 +153,7 @@
         '</div>',
       '</div>',
       '<p class="modal-lead">' + esc(project.description) + '</p>',
+      screenshot,
       sections,
       note,
       fileInfo,
@@ -159,7 +165,8 @@
         '</a>',
         repoLink,
         '<button class="btn btn-ghost" type="button" data-modal-close>Закрыть</button>',
-      '</div>'
+      '</div>',
+      '<p class="modal-feedback">Нашли ошибку или есть предложение? Пишите: <a href="mailto:' + esc(FEEDBACK_EMAIL) + '">' + esc(FEEDBACK_EMAIL) + '</a></p>'
     ].join('');
   }
 

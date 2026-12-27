@@ -23,6 +23,8 @@
  *   fileName    — имя файла архива (лежит рядом с index.html)
  *   downloadUrl — ссылка на скачивание (имя файла в корне сайта)
  *   repoUrl     — ссылка на репозиторий с исходным кодом (необязательно)
+ *   screenshot  — имя файла скриншота в корне сайта (необязательно)
+ *   screenshotAlt — текстовое описание скриншота (необязательно)
  *   exeName     — имя исполняемого файла (для подписи SHA-256)
  *   sha256      — контрольная сумма EXE (необязательно)
  *   sections    — блоки списков для окна «Подробнее»
@@ -57,6 +59,8 @@ window.SITE_PROJECTS = [
     fileName: "ZeroProcess-1.0.0-win64-portable.zip",
     downloadUrl: "ZeroProcess-1.0.0-win64-portable.zip",
     repoUrl: "https://github.com/damirbloxruss2014-wq/Zero-Process",
+    screenshot: "screenshot.png",
+    screenshotAlt: "Главное окно Zero Process: загрузка ОЗУ, кнопки оптимизации памяти и очистки файлов",
     exeName: "ZeroProcess.exe",
     sha256: "CAECE21F9FAB1298DF52E51A7A1DDE998AF1253D0E3A218E5316FDA14D5C91FB",
     sections: [

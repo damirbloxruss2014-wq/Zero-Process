@@ -1128,6 +1128,21 @@ code {
   line-height: 1.6;
 }
 
+.footer-brand .footer-contact {
+  margin-top: 8px;
+}
+
+.footer-contact a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.footer-contact a:hover {
+  color: var(--accent-light);
+}
+
 .footer-brand .brand img {
   width: 32px;
   height: 32px;
@@ -1307,6 +1322,30 @@ code {
   line-height: 1.7;
 }
 
+.modal-shot {
+  margin: 20px 0 0;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  background: #060b16;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+}
+
+.modal-shot a {
+  display: block;
+}
+
+.modal-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+.modal-shot a:hover img {
+  transform: scale(1.015);
+}
+
 .modal-section {
   margin-top: 22px;
 }
@@ -1467,6 +1506,19 @@ code {
 
 .modal-actions .btn-primary {
   flex: 1 1 240px;
+}
+
+.modal-feedback {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.modal-feedback a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* ----- Адаптивность ----- */
