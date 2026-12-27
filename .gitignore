@@ -1,0 +1,15 @@
+# Артефакты сборки и локальные файлы IDE
+bin/
+obj/
+tests/bin/
+tests/obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.tmp
+
+# Служебный мусор ОС
+Thumbs.db
+Desktop.ini
+.DS_Store

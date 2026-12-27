@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zeroprocess.zero-process.workers.dev/sitemap.xml
