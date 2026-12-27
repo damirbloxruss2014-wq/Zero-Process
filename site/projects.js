@@ -22,6 +22,7 @@
  *   sizeLabel   — размер архива для отображения
  *   fileName    — имя файла архива (лежит рядом с index.html)
  *   downloadUrl — ссылка на скачивание (имя файла в корне сайта)
+ *   repoUrl     — ссылка на репозиторий с исходным кодом (необязательно)
  *   exeName     — имя исполняемого файла (для подписи SHA-256)
  *   sha256      — контрольная сумма EXE (необязательно)
  *   sections    — блоки списков для окна «Подробнее»
@@ -36,7 +37,7 @@ window.SITE_PROJECTS = [
     category: "Системные утилиты",
     icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJaZXJvIFByb2Nlc3MiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzOGJkZjgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUyIiBzdG9wLWNvbG9yPSIjMjU2M2ViIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYm9sdCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZWYzYzciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmJiZjI0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4yMiIvPgogIDxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMTczMCIgZmlsbC1vcGFjaXR5PSIwLjg4IiBzdHJva2U9IiM3ZGQzZmMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjIzIiB5PSIyMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8ZyBzdHJva2U9IiM3ZGQzZmMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTIyIDEwdjZNMzIgMTB2Nk00MiAxMHY2TTIyIDQ4djZNMzIgNDh2Nk00MiA0OHY2TTEwIDIyaDZNMTAgMzJoNk0xMCA0Mmg2TTQ4IDIyaDZNNDggMzJoNk00OCA0Mmg2Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0zNC41IDIwIDI1IDM1aDdsLTIuNSAxMUwzOSAzMC41aC03LjJMMzQuNSAyMFoiIGZpbGw9InVybCgjYm9sdCkiIHN0cm9rZT0iIzc4MzUwZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
     summary: "Портативная утилита для мониторинга и оптимизации оперативной памяти, а также безопасной очистки временных файлов, кэша эскизов и отчётов об ошибках.",
-    description: "Zero Process — небольшой портативный инструмент для Windows 10/11 x64. Он показывает загрузку ОЗУ в реальном времени, по кнопке сворачивает рабочие наборы процессов и очищает список ожидания, а также помогает убрать временный мусор. Никакой установки, фоновых служб, рекламы и телеметрии.",
+    description: "Zero Process — небольшой портативный инструмент для Windows 10/11 x64. Он показывает загрузку ОЗУ в реальном времени, по кнопке сворачивает рабочие наборы процессов и очищает список ожидания, а также помогает убрать временный мусор. Никакой установки, фоновых служб, рекламы и телеметрии. Исходный код открыт на GitHub под лицензией MIT.",
     features: [
       "Мониторинг ОЗУ в реальном времени",
       "Оптимизация памяти без завершения процессов",
@@ -46,7 +47,8 @@ window.SITE_PROJECTS = [
     meta: [
       "Windows 10/11 x64",
       "Архив 64 КБ",
-      "Без установки"
+      "Без установки",
+      "Лицензия MIT"
     ],
     platforms: [
       "Windows 10/11 x64"
@@ -54,6 +56,7 @@ window.SITE_PROJECTS = [
     sizeLabel: "64 КБ",
     fileName: "ZeroProcess-1.0.0-win64-portable.zip",
     downloadUrl: "ZeroProcess-1.0.0-win64-portable.zip",
+    repoUrl: "https://github.com/damirbloxruss2014-wq/Zero-Process",
     exeName: "ZeroProcess.exe",
     sha256: "CAECE21F9FAB1298DF52E51A7A1DDE998AF1253D0E3A218E5316FDA14D5C91FB",
     sections: [

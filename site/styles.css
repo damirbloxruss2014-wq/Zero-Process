@@ -207,6 +207,9 @@ code {
 
 .main-nav a,
 .footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 8px 12px;
   border-radius: 9px;
   color: var(--muted);
@@ -1095,6 +1098,12 @@ code {
   line-height: 1.7;
 }
 
+.faq-answer a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ----- Подвал ----- */
 
 .site-footer {
@@ -1150,6 +1159,13 @@ code {
 
 .footer-bottom a:hover {
   color: var(--text);
+}
+
+.footer-bottom-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
 }
 
 /* ----- Модальное окно проекта ----- */

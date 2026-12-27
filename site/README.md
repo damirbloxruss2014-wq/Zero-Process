@@ -2,6 +2,8 @@
 
 Адрес сайта: <https://zeroprocess.zero-process.workers.dev/>
 
+Исходный код программы и сайта: <https://github.com/damirbloxruss2014-wq/Zero-Process> (лицензия MIT).
+
 Полностью статический сайт-каталог проектов: HTML + CSS + один JS-файл с данными. Без сборки, фреймворков, внешних шрифтов, CDN, аналитики и cookies. Иконки (логотип, favicon и иконка проекта) встроены прямо в `index.html` и `projects.js` как `data:image/svg+xml;base64,...`, поэтому для сайта достаточно нескольких файлов.
 
 Папка `site` самодостаточна: именно её содержимое нужно загружать на хостинг. Файл `README.md` на хостинге не нужен.
@@ -64,6 +66,7 @@ site\
   sizeLabel: "2 МБ",
   fileName: "MyProject-1.0.0-win64-portable.zip",
   downloadUrl: "MyProject-1.0.0-win64-portable.zip",
+  repoUrl: "https://github.com/пользователь/репозиторий", // необязательно: кнопка «Исходный код на GitHub» в окне «Подробнее»
   exeName: "MyProject.exe",
   sha256: "КОНТРОЛЬНАЯ_СУММА_EXE",
   sections: [
