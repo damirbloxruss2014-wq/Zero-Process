@@ -1,4 +1,4 @@
-# Zero Process 1.1
+# Zero Process 1.2
 
 Portable memory optimizer and cleaner for Windows 10/11 (x64). One file, `ZeroProcess.exe`: no installation, ads, network access or telemetry. The interface is available in six languages: English, Russian, Spanish, German, French and Simplified Chinese.
 
@@ -18,9 +18,10 @@ Localized builds of the same window: [Русский](docs/screenshots/main-ru.p
 
 ## Interface languages
 
-- By default the app uses the Windows display language. If there is no translation for that language, the interface is in English.
 - Supported languages: English (`en`), Russian (`ru`), Spanish (`es`), German (`de`), French (`fr`), Simplified Chinese (`zh`).
-- To force a language, pass `--lang=xx` on the command line, for example `ZeroProcess.exe --lang=ru`, or set the `ZEROPROCESS_LANG` environment variable (`en`, `ru`, `es`, `de`, `fr`, `zh`).
+- **In-app language switcher:** click the language button in the top-right corner of the window (it shows the current language, for example `English ▾`) and pick one of the six languages. The interface switches immediately, without restarting the app, and the choice is saved to `%APPDATA%\ZeroProcess\language.txt` for the next launch.
+- On the very first launch the app uses the Windows display language. If there is no translation for that language, the interface is in English.
+- To force a language without changing the saved choice, pass `--lang=xx` on the command line, for example `ZeroProcess.exe --lang=ru`, or set the `ZEROPROCESS_LANG` environment variable (`en`, `ru`, `es`, `de`, `fr`, `zh`). These take priority over the saved in-app choice.
 - The website also has a language switcher with the same six languages. It follows the browser language when a translation exists and falls back to English.
 
 ## What it does
@@ -34,7 +35,7 @@ Localized builds of the same window: [Русский](docs/screenshots/main-ru.p
   - **Windows Error Reporting** — contents of `%ProgramData%\Microsoft\Windows\WER\{ReportArchive,ReportQueue,Temp}` and `%LOCALAPPDATA%\Microsoft\Windows\WER\{ReportArchive,ReportQueue,Temp}`.
 - **Size estimate** — “Can free: ≈ …” for the selected categories, a **Recalculate** button and a confirmation prompt before anything is deleted.
 - **Activity log** with per-category results and the number of skipped files that were in use.
-- **Six interface languages** that follow the Windows display language (see above).
+- **Six interface languages** with a language switcher right in the window (see above).
 
 ## What it does not do
 
@@ -65,7 +66,7 @@ How to use:
 - **Optimize memory** — click once; the result appears in the card and in the log after 1–2 seconds. No need to repeat it often.
 - **Clean selected** — tick the categories, click **Recalculate** if you want a fresh estimate, then click **Clean selected** and confirm. Enable the Recycle Bin checkbox only if you are ready to empty it permanently.
 - **Clear log** — removes entries from the bottom panel (does not affect how the app works).
-- **Language** — the app follows the Windows display language automatically; use `--lang=xx` or `ZEROPROCESS_LANG` to override it.
+- **Language** — click the language button in the top-right corner and choose one of the six languages; the choice is remembered. On the first launch the app follows the Windows display language; `--lang=xx` and `ZEROPROCESS_LANG` override the saved choice.
 
 ## Build from source
 
@@ -79,7 +80,7 @@ $src = Get-ChildItem .\src -Filter *.cs | ForEach-Object { $_.FullName }
   /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll $src
 ```
 
-The automated tests live in `tests\ZeroProcessTests.cs`. They compile as a console executable (`/target:exe`, `/main:ZeroProcessTests`) with references to `System`, `System.Core`, `System.Drawing`, `System.Windows.Forms` and `Microsoft.VisualBasic`, together with all `src\*.cs` files. The tests check the memory and privilege APIs, safe sandbox cleanup (read-only and hidden files, a locked file, a junction), the size estimate, the Recycle Bin cycle using only its own test file (when the Recycle Bin is empty), the localization dictionaries (all keys present, non-empty and with matching placeholders in all six languages), and the UI layout for every supported language.
+The automated tests live in `tests\ZeroProcessTests.cs`. They compile as a console executable (`/target:exe`, `/main:ZeroProcessTests`) with references to `System`, `System.Core`, `System.Drawing`, `System.Windows.Forms` and `Microsoft.VisualBasic`, together with all `src\*.cs` files. The tests check the memory and privilege APIs, safe sandbox cleanup (read-only and hidden files, a locked file, a junction), the size estimate, the Recycle Bin cycle using only its own test file (when the Recycle Bin is empty), the localization dictionaries (all keys present, non-empty and with matching placeholders in all six languages), saving and loading the language preference, live in-app language switching (texts, fonts and saved choice), and the UI layout for every supported language.
 
 Project structure:
 
@@ -90,6 +91,7 @@ src\
   MainForm.Actions.cs          event handlers, log, formatting
   Controls.cs                  cards, buttons, memory meter
   ThemedControls.cs            checkboxes, progress indicator
+  DarkMenuRenderer.cs          dark theme renderer for the language menu
   Theme.cs                     color palette
   NativeMethods.cs             P/Invoke, privileges, memory, Recycle Bin
   MemoryOptimizer.cs           RAM optimization
@@ -140,8 +142,8 @@ The site sources are in the `site` folder — plain HTML/CSS/JS with no build st
 - GitHub repository: <https://github.com/damirbloxruss2014-wq/Zero-Process>
 - Releases and checksums: <https://github.com/damirbloxruss2014-wq/Zero-Process/releases>
 - License: [MIT](LICENSE) — you can freely use, modify and redistribute the code as long as the copyright notice is preserved.
-- SHA-256 of `ZeroProcess.exe` (v1.1.0): `CC164F8F8B663FB1549FACBABFC3EEACD6D951F7D0A3DCFD14A67583273F73B9`
-- SHA-256 of `ZeroProcess-1.1.0-win64-portable.zip`: `A286E0DE2C1D8C166551B1C8BF07DC8D2157B3D2EABA61990E9CD6F65A1C86C9`
+- SHA-256 of `ZeroProcess.exe` (v1.2.0): `F5068C78972C745CE09E50ACB6371369D1B316739B62E0C66C2DAA2315605A4B`
+- SHA-256 of `ZeroProcess-1.2.0-win64-portable.zip`: `CF80C773547EAADCC37C04A6F5BFA0F6C12F7FA1400C0FFC8043F9E275D44A17`
 
 ## Other tools worth using
 

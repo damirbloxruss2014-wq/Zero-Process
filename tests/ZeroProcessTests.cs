@@ -31,6 +31,7 @@ internal static class ZeroProcessTests
         Run("Recycle bin empty-clean", TestEmptyRecycleBinIfEmpty);
         Run("Recycle bin round-trip (own file only)", TestRecycleBinRoundTrip);
         Run("Localization dictionaries", TestLocalization);
+        Run("Language preference file", TestLanguagePreference);
         Run("UI layout smoke test", TestUiLayout);
 
         Console.WriteLine();
@@ -436,6 +437,12 @@ internal static class ZeroProcessTests
         Button cleanButton = (Button)GetField(form, "_btnClean");
         Button optimizeButton = (Button)GetField(form, "_btnOptimize");
 
+        Button language = (Button)GetField(form, "_btnLanguage");
+        Label admin = (Label)GetField(form, "_lblAdmin");
+        Assert(language.Visible && language.Width > 0, "language button is not visible");
+        Assert(language.Right + 4 <= admin.Left,
+            string.Format("language button overlaps admin label: {0} > {1}", language.Right, admin.Left));
+        Assert(admin.Right <= admin.Parent.ClientSize.Width, "admin label goes outside the header");
         Assert(estimate.Right + 2 <= refresh.Left,
             string.Format("estimate label overlaps refresh button: {0} > {1}", estimate.Right, refresh.Left));
         Assert(refresh.Right <= refresh.Parent.ClientSize.Width - cleanButton.Left,
@@ -489,6 +496,10 @@ internal static class ZeroProcessTests
         Assert(Localization.Normalize("de-AT") == "de", "de-AT should map to de");
         Assert(Localization.Normalize("pt-BR") == "en", "unsupported language should fall back to en");
         Assert(Localization.Normalize(null) == "en", "null language should fall back to en");
+        Assert(Localization.IsSupported("zh") && !Localization.IsSupported("zh-CN") && !Localization.IsSupported("pt"),
+            "IsSupported returned a wrong result");
+        Assert(Localization.NativeName("de") == "Deutsch", "native name for de is wrong");
+        Assert(Localization.NativeName("ru") == "Русский", "native name for ru is wrong");
 
         Localization.SetLanguage("de");
         Assert(Localization.T(K.FooterHint) == "Alle Vorgänge laufen lokal", "SetLanguage(de) did not switch strings");
@@ -497,10 +508,58 @@ internal static class ZeroProcessTests
         Console.WriteLine("       languages checked: " + string.Join(", ", Localization.Supported));
     }
 
+    private static void TestLanguagePreference()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "ZeroProcessTests-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        string previousPath = Localization.PreferencePath;
+        try
+        {
+            Localization.PreferencePath = Path.Combine(directory, "language.txt");
+            Assert(Localization.LoadPreference() == null, "missing preference file should return null");
+
+            Assert(Localization.SavePreference("fr"), "SavePreference(fr) failed");
+            Assert(Localization.LoadPreference() == "fr", "saved preference was not read back");
+            Assert(File.ReadAllText(Localization.PreferencePath).Trim() == "fr", "preference file content is wrong");
+
+            Assert(Localization.SavePreference("de-AT"), "SavePreference(de-AT) failed");
+            Assert(Localization.LoadPreference() == "de", "preference should be normalized before saving");
+
+            File.WriteAllText(Localization.PreferencePath, "klingon");
+            Assert(Localization.LoadPreference() == null, "invalid preference value should be ignored");
+
+            File.Delete(Localization.PreferencePath);
+            Assert(Localization.SavePreference("zh"), "SavePreference(zh) failed");
+            Assert(Localization.LoadPreference() == "zh", "saved zh preference was not read back");
+            Console.WriteLine("       preference save/load ok: " + Localization.PreferencePath);
+        }
+        finally
+        {
+            Localization.PreferencePath = previousPath;
+            try
+            {
+                if (Directory.Exists(directory))
+                {
+                    Directory.Delete(directory, true);
+                }
+            }
+            catch
+            {
+            }
+        }
+    }
+
     private static void TestUiLayout()
     {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
+
+        // В тесте переключатель языка не должен трогать настоящий файл настроек пользователя.
+        string previousPreferencePath = Localization.PreferencePath;
+        string preferenceDirectory = Path.Combine(Path.GetTempPath(), "ZeroProcessTests-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(preferenceDirectory);
+        string testPreferencePath = Path.Combine(preferenceDirectory, "language.txt");
+        Localization.PreferencePath = testPreferencePath;
 
         string[] languages = Localization.Supported;
         for (int languageIndex = 0; languageIndex < languages.Length; languageIndex++)
@@ -567,11 +626,71 @@ internal static class ZeroProcessTests
                 Pump(200);
                 CheckLayout(form);
 
+                // Переключение языка из интерфейса: тексты, шрифт и файл настроек.
+                if (languageIndex == 0)
+                {
+                    MethodInfo switchLanguage = typeof(MainForm).GetMethod("SwitchLanguage", BindingFlags.NonPublic | BindingFlags.Instance);
+                    Assert(switchLanguage != null, "SwitchLanguage method not found");
+                    switchLanguage.Invoke(form, new object[] { "de" });
+                    Pump(350);
+
+                    Button optimize = (Button)GetField(form, "_btnOptimize");
+                    Button clean = (Button)GetField(form, "_btnClean");
+                    Label subtitle = (Label)GetField(form, "_lblSubtitle");
+                    Label footerHint = (Label)GetField(form, "_lblFooterHint");
+                    Button languageButton = (Button)GetField(form, "_btnLanguage");
+                    CheckBox temp = (CheckBox)GetField(form, "_chkTemp");
+
+                    Assert(Localization.Code == "de", "in-app switch did not change the language code");
+                    Assert(form.Text == Localization.T(K.AppTitle), "in-app switch did not update the window title");
+                    Assert(optimize.Text == Localization.T(K.OptimizeButton), "in-app switch did not update the optimize button");
+                    Assert(clean.Text == Localization.T(K.CleanButton), "in-app switch did not update the clean button");
+                    Assert(subtitle.Text == Localization.T(K.Subtitle), "in-app switch did not update the subtitle");
+                    Assert(footerHint.Text == Localization.T(K.FooterHint), "in-app switch did not update the footer");
+                    Assert(languageButton.Text == "Deutsch", "language button text is wrong: " + languageButton.Text);
+                    Assert(optimize.Font.FontFamily.Name == Localization.UiFontFamily, "in-app switch did not update the font");
+                    Assert(temp.Checked, "checked state of the cleanup checkbox was lost after switching");
+                    Assert(File.Exists(testPreferencePath) && File.ReadAllText(testPreferencePath).Trim() == "de",
+                        "in-app switch did not save the language preference");
+                    CheckLayout(form);
+
+                    switchLanguage.Invoke(form, new object[] { "zh" });
+                    Pump(350);
+                    CheckLayout(form);
+                    Assert(languageButton.Text == "中文（简体）", "switch to zh failed: " + languageButton.Text);
+                    Assert(optimize.Font.FontFamily.Name == Localization.UiFontFamily,
+                        "switch to zh did not apply the CJK font: " + optimize.Font.FontFamily.Name);
+                    Assert(subtitle.Text == Localization.T(K.Subtitle), "switch to zh did not update the subtitle");
+
+                    switchLanguage.Invoke(form, new object[] { "ru" });
+                    Pump(350);
+                    CheckLayout(form);
+                    Assert(languageButton.Text == "Русский", "second in-app switch failed: " + languageButton.Text);
+                    Assert(File.ReadAllText(testPreferencePath).Trim() == "ru", "second in-app switch was not saved");
+
+                    switchLanguage.Invoke(form, new object[] { "en" });
+                    Pump(350);
+                    CheckLayout(form);
+                    Assert(Localization.Code == "en", "switch back to en failed");
+                    Console.WriteLine("       in-app language switch verified: en -> de -> zh -> ru -> en");
+                }
+
                 form.Close();
                 Pump(80);
             }
         }
 
         Localization.SetLanguage("en");
+        Localization.PreferencePath = previousPreferencePath;
+        try
+        {
+            if (Directory.Exists(preferenceDirectory))
+            {
+                Directory.Delete(preferenceDirectory, true);
+            }
+        }
+        catch
+        {
+        }
     }
 }

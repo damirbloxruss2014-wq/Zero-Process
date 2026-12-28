@@ -10,6 +10,7 @@ namespace ZeroProcess
             {
                 { K.AppTitle, "Zero Process — 内存清理与优化" },
                 { K.Subtitle, "Windows 内存优化与清理工具" },
+                { K.LanguageLabel, "界面语言" },
                 { K.AdminMode, "●  管理员模式" },
                 { K.LimitedMode, "●  受限模式" },
                 { K.MemoryCaption, "内存" },

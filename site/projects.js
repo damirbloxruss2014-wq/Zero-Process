@@ -761,11 +761,11 @@ window.SITE_PROJECTS = [
   {
     id: "zero-process",
     name: "Zero Process",
-    version: "1.1.0",
+    version: "1.2.0",
     icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJaZXJvIFByb2Nlc3MiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzOGJkZjgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUyIiBzdG9wLWNvbG9yPSIjMjU2M2ViIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYm9sdCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZWYzYzciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmJiZjI0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4yMiIvPgogIDxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBiMTczMCIgZmlsbC1vcGFjaXR5PSIwLjg4IiBzdHJva2U9IiM3ZGQzZmMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjIzIiB5PSIyMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8ZyBzdHJva2U9IiM3ZGQzZmMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTIyIDEwdjZNMzIgMTB2Nk00MiAxMHY2TTIyIDQ4djZNMzIgNDh2Nk00MiA0OHY2TTEwIDIyaDZNMTAgMzJoNk0xMCA0Mmg2TTQ4IDIyaDZNNDggMzJoNk00OCA0Mmg2Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0zNC41IDIwIDI1IDM1aDdsLTIuNSAxMUwzOSAzMC41aC03LjJMMzQuNSAyMFoiIGZpbGw9InVybCgjYm9sdCkiIHN0cm9rZT0iIzc4MzUwZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
     platforms: ["Windows 10/11 x64"],
-    fileName: "ZeroProcess-1.1.0-win64-portable.zip",
-    downloadUrl: "ZeroProcess-1.1.0-win64-portable.zip",
+    fileName: "ZeroProcess-1.2.0-win64-portable.zip",
+    downloadUrl: "ZeroProcess-1.2.0-win64-portable.zip",
     repoUrl: "https://github.com/damirbloxruss2014-wq/Zero-Process",
     screenshots: {
       sprite: "screenshots.png",
@@ -774,21 +774,22 @@ window.SITE_PROJECTS = [
       order: ["en", "ru", "es", "de", "fr", "zh"]
     },
     exeName: "ZeroProcess.exe",
-    sha256: "CC164F8F8B663FB1549FACBABFC3EEACD6D951F7D0A3DCFD14A67583273F73B9",
+    sha256: "F5068C78972C745CE09E50ACB6371369D1B316739B62E0C66C2DAA2315605A4B",
     content: {
       en: {
         category: "System utilities",
         tagline: "Windows memory optimizer and cleaner",
-        summary: "A portable tool for monitoring and optimizing RAM and safely cleaning temporary files, the thumbnail cache and Windows Error Reporting files. Interface in six languages.",
-        description: "Zero Process is a small portable tool for Windows 10/11 x64. It shows RAM usage in real time, trims process working sets and clears the standby list on demand, and helps remove temporary junk. Interface in six languages. No installation, background services, ads or telemetry. The source code is open on GitHub under the MIT license.",
+        summary: "A portable tool for monitoring and optimizing RAM and safely cleaning temporary files, the thumbnail cache and Windows Error Reporting files. Interface in six languages with a switcher right in the window.",
+        description: "Zero Process is a small portable tool for Windows 10/11 x64. It shows RAM usage in real time, trims process working sets and clears the standby list on demand, and helps remove temporary junk. Interface in six languages, switchable right in the app window. No installation, background services, ads or telemetry. The source code is open on GitHub under the MIT license.",
         features: [
           "Real-time RAM monitoring",
           "Memory optimization without closing apps",
           "Cleans Temp, thumbnail cache and WER reports",
-          "Recycle Bin: optional, with confirmation"
+          "Recycle Bin: optional, with confirmation",
+          "In-app language switcher (six languages)"
         ],
-        meta: ["Windows 10/11 x64", "75 KB archive", "No installation", "MIT license"],
-        sizeLabel: "75 KB",
+        meta: ["Windows 10/11 x64", "79 KB archive", "No installation", "MIT license"],
+        sizeLabel: "79 KB",
         sections: [
           {
             title: "What it does",
@@ -797,7 +798,7 @@ window.SITE_PROJECTS = [
               "Optimizes memory: trims process working sets via EmptyWorkingSet and clears the standby list. Processes are not terminated.",
               "Cleans selected categories: user and Windows temporary files, the Recycle Bin, the thumbnail cache and Windows Error Reporting files.",
               "Estimates how much space can be freed, asks for confirmation and keeps a detailed activity log.",
-              "Interface in six languages: English, Russian, Spanish, German, French and Simplified Chinese."
+              "Interface in six languages: English, Russian, Spanish, German, French and Simplified Chinese. Switch the language right in the window; the choice is saved for the next launch."
             ]
           },
           {
@@ -825,16 +826,17 @@ window.SITE_PROJECTS = [
       ru: {
         category: "Системные утилиты",
         tagline: "Оптимизатор и очиститель памяти Windows",
-        summary: "Портативная утилита для мониторинга и оптимизации оперативной памяти, а также безопасной очистки временных файлов, кэша эскизов и отчётов об ошибках. Интерфейс на шести языках.",
-        description: "Zero Process — небольшой портативный инструмент для Windows 10/11 x64. Он показывает загрузку ОЗУ в реальном времени, по кнопке сворачивает рабочие наборы процессов и очищает список ожидания, а также помогает убрать временный мусор. Интерфейс на шести языках. Никакой установки, фоновых служб, рекламы и телеметрии. Исходный код открыт на GitHub под лицензией MIT.",
+        summary: "Портативная утилита для мониторинга и оптимизации оперативной памяти, а также безопасной очистки временных файлов, кэша эскизов и отчётов об ошибках. Интерфейс на шести языках с переключателем прямо в окне.",
+        description: "Zero Process — небольшой портативный инструмент для Windows 10/11 x64. Он показывает загрузку ОЗУ в реальном времени, по кнопке сворачивает рабочие наборы процессов и очищает список ожидания, а также помогает убрать временный мусор. Интерфейс на шести языках, язык переключается прямо в окне программы. Никакой установки, фоновых служб, рекламы и телеметрии. Исходный код открыт на GitHub под лицензией MIT.",
         features: [
           "Мониторинг ОЗУ в реальном времени",
           "Оптимизация памяти без завершения процессов",
           "Очистка Temp, кэша эскизов и отчётов WER",
-          "Корзина — по выбору, с подтверждением"
+          "Корзина — по выбору, с подтверждением",
+          "Переключатель языка прямо в окне (6 языков)"
         ],
-        meta: ["Windows 10/11 x64", "Архив 75 КБ", "Без установки", "Лицензия MIT"],
-        sizeLabel: "75 КБ",
+        meta: ["Windows 10/11 x64", "Архив 79 КБ", "Без установки", "Лицензия MIT"],
+        sizeLabel: "79 КБ",
         sections: [
           {
             title: "Что умеет",
@@ -843,7 +845,7 @@ window.SITE_PROJECTS = [
               "Оптимизирует память: сворачивает рабочие наборы процессов через EmptyWorkingSet и очищает список ожидания (standby list). Процессы не завершаются.",
               "Очищает по выбору: временные файлы пользователя и Windows, корзину, кэш эскизов и отчёты об ошибках Windows.",
               "Считает примерный освобождаемый объём, запрашивает подтверждение и ведёт подробный журнал действий.",
-              "Интерфейс на шести языках: русский, английский, испанский, немецкий, французский и китайский (упрощённый)."
+              "Интерфейс на шести языках: русский, английский, испанский, немецкий, французский и китайский (упрощённый). Язык переключается прямо в окне, выбор сохраняется до следующего запуска."
             ]
           },
           {
@@ -871,16 +873,17 @@ window.SITE_PROJECTS = [
       es: {
         category: "Utilidades del sistema",
         tagline: "Optimizador y limpiador de memoria para Windows",
-        summary: "Herramienta portátil para supervisar y optimizar la memoria RAM y limpiar de forma segura archivos temporales, la caché de miniaturas y los informes de errores de Windows. Interfaz en seis idiomas.",
-        description: "Zero Process es una pequeña herramienta portátil para Windows 10/11 x64. Muestra el uso de RAM en tiempo real, reduce los conjuntos de trabajo de los procesos y vacía la lista de espera cuando lo pides, y además ayuda a eliminar archivos temporales. Interfaz en seis idiomas. Sin instalación, servicios en segundo plano, anuncios ni telemetría. El código fuente está abierto en GitHub con licencia MIT.",
+        summary: "Herramienta portátil para supervisar y optimizar la memoria RAM y limpiar de forma segura archivos temporales, la caché de miniaturas y los informes de errores de Windows. Interfaz en seis idiomas con selector en la propia ventana.",
+        description: "Zero Process es una pequeña herramienta portátil para Windows 10/11 x64. Muestra el uso de RAM en tiempo real, reduce los conjuntos de trabajo de los procesos y vacía la lista de espera cuando lo pides, y además ayuda a eliminar archivos temporales. Interfaz en seis idiomas, con cambio de idioma desde la propia ventana. Sin instalación, servicios en segundo plano, anuncios ni telemetría. El código fuente está abierto en GitHub con licencia MIT.",
         features: [
           "Supervisión de RAM en tiempo real",
           "Optimización de memoria sin cerrar aplicaciones",
           "Limpieza de Temp, caché de miniaturas e informes WER",
-          "Papelera de reciclaje: opcional y con confirmación"
+          "Papelera de reciclaje: opcional y con confirmación",
+          "Selector de idioma en la ventana (seis idiomas)"
         ],
-        meta: ["Windows 10/11 x64", "Archivo de 75 KB", "Sin instalación", "Licencia MIT"],
-        sizeLabel: "75 KB",
+        meta: ["Windows 10/11 x64", "Archivo de 79 KB", "Sin instalación", "Licencia MIT"],
+        sizeLabel: "79 KB",
         sections: [
           {
             title: "Qué hace",
@@ -889,7 +892,7 @@ window.SITE_PROJECTS = [
               "Optimiza la memoria: reduce los conjuntos de trabajo de los procesos mediante EmptyWorkingSet y vacía la lista de espera (standby list). Los procesos no se cierran.",
               "Limpia las categorías seleccionadas: archivos temporales del usuario y de Windows, la Papelera de reciclaje, la caché de miniaturas y los informes de errores de Windows.",
               "Calcula el espacio aproximado que se puede liberar, pide confirmación y guarda un registro detallado de las acciones.",
-              "Interfaz en seis idiomas: inglés, ruso, español, alemán, francés y chino simplificado."
+              "Interfaz en seis idiomas: inglés, ruso, español, alemán, francés y chino simplificado. El idioma se cambia desde la propia ventana y la elección se recuerda para el próximo inicio."
             ]
           },
           {
@@ -917,16 +920,17 @@ window.SITE_PROJECTS = [
       de: {
         category: "Systemprogramme",
         tagline: "Speicher-Optimierer und -Reiniger für Windows",
-        summary: "Portables Werkzeug zum Überwachen und Optimieren des Arbeitsspeichers sowie zum sicheren Löschen temporärer Dateien, des Miniaturbild-Caches und der Windows-Fehlerberichte. Oberfläche in sechs Sprachen.",
-        description: "Zero Process ist ein kleines portables Werkzeug für Windows 10/11 x64. Es zeigt die RAM-Auslastung in Echtzeit, verkleinert auf Knopfdruck die Arbeitssätze der Prozesse und leert die Standby-Liste und hilft außerdem, temporären Ballast zu entfernen. Oberfläche in sechs Sprachen. Keine Installation, keine Hintergrunddienste, keine Werbung und keine Telemetrie. Der Quellcode ist auf GitHub unter der MIT-Lizenz offen.",
+        summary: "Portables Werkzeug zum Überwachen und Optimieren des Arbeitsspeichers sowie zum sicheren Löschen temporärer Dateien, des Miniaturbild-Caches und der Windows-Fehlerberichte. Oberfläche in sechs Sprachen mit Umschalter direkt im Fenster.",
+        description: "Zero Process ist ein kleines portables Werkzeug für Windows 10/11 x64. Es zeigt die RAM-Auslastung in Echtzeit, verkleinert auf Knopfdruck die Arbeitssätze der Prozesse und leert die Standby-Liste und hilft außerdem, temporären Ballast zu entfernen. Oberfläche in sechs Sprachen, direkt im Programmfenster umschaltbar. Keine Installation, keine Hintergrunddienste, keine Werbung und keine Telemetrie. Der Quellcode ist auf GitHub unter der MIT-Lizenz offen.",
         features: [
           "RAM-Überwachung in Echtzeit",
           "Speicheroptimierung ohne Schließen von Apps",
           "Reinigung von Temp, Miniaturbild-Cache und WER-Berichten",
-          "Papierkorb: optional und nur mit Bestätigung"
+          "Papierkorb: optional und nur mit Bestätigung",
+          "Sprachumschalter im Fenster (sechs Sprachen)"
         ],
-        meta: ["Windows 10/11 x64", "Archiv 75 KB", "Ohne Installation", "MIT-Lizenz"],
-        sizeLabel: "75 KB",
+        meta: ["Windows 10/11 x64", "Archiv 79 KB", "Ohne Installation", "MIT-Lizenz"],
+        sizeLabel: "79 KB",
         sections: [
           {
             title: "Was es kann",
@@ -935,7 +939,7 @@ window.SITE_PROJECTS = [
               "Optimiert den Speicher: verkleinert die Arbeitssätze der Prozesse über EmptyWorkingSet und leert die Standby-Liste. Prozesse werden nicht beendet.",
               "Reinigt ausgewählte Kategorien: temporäre Dateien von Benutzer und Windows, den Papierkorb, den Miniaturbild-Cache und Windows-Fehlerberichte.",
               "Schätzt den ungefähr freigebbaren Speicherplatz, fragt vor dem Löschen nach und führt ein ausführliches Protokoll.",
-              "Oberfläche in sechs Sprachen: Englisch, Russisch, Spanisch, Deutsch, Französisch und vereinfachtes Chinesisch."
+              "Oberfläche in sechs Sprachen: Englisch, Russisch, Spanisch, Deutsch, Französisch und vereinfachtes Chinesisch. Die Sprache lässt sich direkt im Fenster umschalten; die Auswahl wird für den nächsten Start gespeichert."
             ]
           },
           {
@@ -963,16 +967,17 @@ window.SITE_PROJECTS = [
       fr: {
         category: "Utilitaires système",
         tagline: "Optimiseur et nettoyeur de mémoire pour Windows",
-        summary: "Outil portable pour surveiller et optimiser la mémoire RAM et nettoyer en toute sécurité les fichiers temporaires, le cache des miniatures et les rapports d'erreurs Windows. Interface en six langues.",
-        description: "Zero Process est un petit outil portable pour Windows 10/11 x64. Il affiche l'utilisation de la RAM en temps réel, réduit les ensembles de travail des processus et vide la liste de veille sur demande, et aide aussi à supprimer les fichiers temporaires. Interface en six langues. Sans installation, service en arrière-plan, publicité ni télémétrie. Le code source est ouvert sur GitHub sous licence MIT.",
+        summary: "Outil portable pour surveiller et optimiser la mémoire RAM et nettoyer en toute sécurité les fichiers temporaires, le cache des miniatures et les rapports d'erreurs Windows. Interface en six langues avec sélecteur directement dans la fenêtre.",
+        description: "Zero Process est un petit outil portable pour Windows 10/11 x64. Il affiche l'utilisation de la RAM en temps réel, réduit les ensembles de travail des processus et vide la liste de veille sur demande, et aide aussi à supprimer les fichiers temporaires. Interface en six langues, modifiable directement dans la fenêtre du programme. Sans installation, service en arrière-plan, publicité ni télémétrie. Le code source est ouvert sur GitHub sous licence MIT.",
         features: [
           "Surveillance de la RAM en temps réel",
           "Optimisation de la mémoire sans fermer les applications",
           "Nettoyage de Temp, du cache des miniatures et des rapports WER",
-          "Corbeille : en option, avec confirmation"
+          "Corbeille : en option, avec confirmation",
+          "Sélecteur de langue dans la fenêtre (six langues)"
         ],
-        meta: ["Windows 10/11 x64", "Archive 75 Ko", "Sans installation", "Licence MIT"],
-        sizeLabel: "75 Ko",
+        meta: ["Windows 10/11 x64", "Archive 79 Ko", "Sans installation", "Licence MIT"],
+        sizeLabel: "79 Ko",
         sections: [
           {
             title: "Ce qu'il fait",
@@ -981,7 +986,7 @@ window.SITE_PROJECTS = [
               "Optimise la mémoire : réduit les ensembles de travail des processus via EmptyWorkingSet et vide la liste de veille (standby list). Les processus ne sont pas arrêtés.",
               "Nettoie les catégories sélectionnées : fichiers temporaires de l'utilisateur et de Windows, corbeille, cache des miniatures et rapports d'erreurs Windows.",
               "Estime l'espace qui peut être libéré, demande confirmation et tient un journal détaillé des actions.",
-              "Interface en six langues : anglais, russe, espagnol, allemand, français et chinois simplifié."
+              "Interface en six langues : anglais, russe, espagnol, allemand, français et chinois simplifié. La langue se change directement dans la fenêtre et le choix est mémorisé pour le prochain lancement."
             ]
           },
           {
@@ -1009,16 +1014,17 @@ window.SITE_PROJECTS = [
       zh: {
         category: "系统工具",
         tagline: "Windows 内存优化与清理工具",
-        summary: "便携式工具，可实时监控并优化内存，安全清理临时文件、缩略图缓存和 Windows 错误报告。界面支持六种语言。",
-        description: "Zero Process 是一款适用于 Windows 10/11 x64 的小巧便携工具。它可以实时显示内存占用，一键收缩进程工作集并清空待机列表，还能帮助清理临时垃圾文件。界面支持六种语言。无需安装，无后台服务、无广告、无遥测。源代码在 GitHub 上以 MIT 许可证开源。",
+        summary: "便携式工具，可实时监控并优化内存，安全清理临时文件、缩略图缓存和 Windows 错误报告。界面支持六种语言，可直接在窗口内切换。",
+        description: "Zero Process 是一款适用于 Windows 10/11 x64 的小巧便携工具。它可以实时显示内存占用，一键收缩进程工作集并清空待机列表，还能帮助清理临时垃圾文件。界面支持六种语言，可直接在程序窗口内切换。无需安装，无后台服务、无广告、无遥测。源代码在 GitHub 上以 MIT 许可证开源。",
         features: [
           "实时内存监控",
           "优化内存，不结束进程",
           "清理 Temp、缩略图缓存和 WER 报告",
-          "回收站为可选项，清理前会确认"
+          "回收站为可选项，清理前会确认",
+          "窗口内语言切换（六种语言）"
         ],
-        meta: ["Windows 10/11 x64", "压缩包 75 KB", "无需安装", "MIT 许可证"],
-        sizeLabel: "75 KB",
+        meta: ["Windows 10/11 x64", "压缩包 79 KB", "无需安装", "MIT 许可证"],
+        sizeLabel: "79 KB",
         sections: [
           {
             title: "功能",
@@ -1027,7 +1033,7 @@ window.SITE_PROJECTS = [
               "优化内存：通过 EmptyWorkingSet 收缩进程工作集并清空待机列表（standby list）。不会结束进程。",
               "按所选类别清理：用户和 Windows 临时文件、回收站、缩略图缓存以及 Windows 错误报告。",
               "估算可释放的空间，删除前请求确认，并记录详细的操作日志。",
-              "界面支持六种语言：英语、俄语、西班牙语、德语、法语和简体中文。"
+              "界面支持六种语言：英语、俄语、西班牙语、德语、法语和简体中文。可直接在窗口内切换语言，选择会在下次启动时保留。"
             ]
           },
           {

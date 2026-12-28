@@ -54,6 +54,7 @@ namespace ZeroProcess
         public Color DisabledTextColor { get; set; }
         public Color BorderColor { get; set; }
         public int CornerRadius { get; set; }
+        public bool ShowArrow { get; set; }
 
         public RoundedButton()
         {
@@ -175,7 +176,27 @@ namespace ZeroProcess
                 }
             }
 
-            TextRenderer.DrawText(g, Text, Font, ClientRectangle, textColor,
+            Rectangle textRect = ClientRectangle;
+            if (ShowArrow)
+            {
+                textRect = new Rectangle(6, 0, Math.Max(0, Width - 26), Height);
+                float cx = Width - 14f;
+                float cy = Height / 2f;
+                using (Pen arrow = new Pen(textColor, 1.6f))
+                {
+                    arrow.StartCap = LineCap.Round;
+                    arrow.EndCap = LineCap.Round;
+                    arrow.LineJoin = LineJoin.Round;
+                    g.DrawLines(arrow, new PointF[]
+                    {
+                        new PointF(cx - 4f, cy - 2f),
+                        new PointF(cx, cy + 2f),
+                        new PointF(cx + 4f, cy - 2f)
+                    });
+                }
+            }
+
+            TextRenderer.DrawText(g, Text, Font, textRect, textColor,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
                 TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix |
                 TextFormatFlags.EndEllipsis);

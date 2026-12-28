@@ -19,7 +19,29 @@ namespace ZeroProcess
         private CleanupEstimate _estimate;
         private int _scanVersion;
         private bool _memoryErrorLogged;
+        private bool _hasOptimizeResult;
+        private bool _hasCleanResult;
 
+        private Panel _headerPanel;
+        private Panel _logHeadPanel;
+        private Panel _footerPanel;
+        private RoundedButton _btnLanguage;
+        private ContextMenuStrip _languageMenu;
+
+        private Label _lblSubtitle;
+        private Label _lblAdmin;
+        private Label _lblMemCaption;
+        private Label _lblAutoRefresh;
+        private Label _lblTotalCaption;
+        private Label _lblUsedCaption;
+        private Label _lblAvailCaption;
+        private Label _lblLoadCaption;
+        private Label _lblOptimizeCaption;
+        private Label _lblOptimizeTitle;
+        private Label _lblOptimizeDescription;
+        private Label _lblCleanupCaption;
+        private Label _lblCleanupTitle;
+        private Label _lblLogCaption;
         private Label _lblTotalValue;
         private Label _lblUsedValue;
         private Label _lblAvailValue;
@@ -42,7 +64,6 @@ namespace ZeroProcess
         private LinkLabel _lnkClearLog;
         private Label _lblStatus;
         private Label _lblFooterHint;
-        private Label _lblAdmin;
         private BusyIndicator _busyIndicator;
 
         public MainForm()
@@ -131,14 +152,15 @@ namespace ZeroProcess
             panel.Dock = DockStyle.Fill;
             panel.Margin = new Padding(0);
             panel.BackColor = Theme.Background;
+            _headerPanel = panel;
 
             Label title = CreateLabel("Zero Process", 19f, FontStyle.Bold, Theme.TextPrimary, Theme.Background);
             title.AutoSize = true;
             title.Location = new Point(0, 0);
 
-            Label subtitle = CreateLabel(T(K.Subtitle), 8.75f, FontStyle.Regular, Theme.TextMuted, Theme.Background);
-            subtitle.AutoSize = true;
-            subtitle.Location = new Point(2, 30);
+            _lblSubtitle = CreateLabel(T(K.Subtitle), 8.75f, FontStyle.Regular, Theme.TextMuted, Theme.Background);
+            _lblSubtitle.AutoSize = true;
+            _lblSubtitle.Location = new Point(2, 30);
 
             _lblAdmin = CreateLabel(string.Empty, 8.5f, FontStyle.Bold, Theme.SuccessSoft, Theme.Background);
             _lblAdmin.AutoSize = true;
@@ -155,15 +177,55 @@ namespace ZeroProcess
             }
             _lblAdmin.Location = new Point(520, 13);
 
-            panel.Resize += delegate
-            {
-                _lblAdmin.Location = new Point(Math.Max(0, panel.ClientSize.Width - _lblAdmin.Width), 13);
-            };
+            _btnLanguage = new RoundedButton();
+            _btnLanguage.ShowArrow = true;
+            _btnLanguage.Font = new Font(Localization.UiFontFamily, 8.25f, FontStyle.Bold);
+            _btnLanguage.Height = 28;
+            _btnLanguage.CornerRadius = 7;
+            _btnLanguage.NormalColor = Theme.SecondaryFill;
+            _btnLanguage.HoverColor = Theme.SecondaryHover;
+            _btnLanguage.PressedColor = Theme.SecondaryPressed;
+            _btnLanguage.NormalTextColor = Theme.SecondaryText;
+            _btnLanguage.BorderColor = Theme.SecondaryBorder;
+            _btnLanguage.BackColor = Theme.Background;
+            _btnLanguage.Text = Localization.NativeName(Localization.Code);
+            _btnLanguage.Width = MeasureLanguageButton();
+            _btnLanguage.AccessibleName = T(K.LanguageLabel);
+            _btnLanguage.TabIndex = 0;
+            _btnLanguage.Location = new Point(520, 8);
+            _btnLanguage.Click += OnLanguageButtonClick;
+
+            BuildLanguageMenu();
+
+            panel.Resize += delegate { LayoutHeader(); };
 
             panel.Controls.Add(title);
-            panel.Controls.Add(subtitle);
+            panel.Controls.Add(_lblSubtitle);
             panel.Controls.Add(_lblAdmin);
+            panel.Controls.Add(_btnLanguage);
             return panel;
+        }
+
+        private void BuildLanguageMenu()
+        {
+            _languageMenu = new ContextMenuStrip();
+            _languageMenu.Renderer = new DarkMenuRenderer();
+            _languageMenu.BackColor = Theme.Card;
+            _languageMenu.ForeColor = Theme.TextSecondary;
+            _languageMenu.Font = new Font(Localization.UiFontFamily, 9f);
+            _languageMenu.ShowCheckMargin = true;
+            _languageMenu.ShowImageMargin = false;
+            _languageMenu.AccessibleName = T(K.LanguageLabel);
+
+            string[] codes = Localization.Supported;
+            for (int i = 0; i < codes.Length; i++)
+            {
+                ToolStripMenuItem item = new ToolStripMenuItem(Localization.NativeName(codes[i]));
+                item.Tag = codes[i];
+                item.Checked = string.Equals(codes[i], Localization.Code, StringComparison.Ordinal);
+                item.Click += OnLanguageItemClick;
+                _languageMenu.Items.Add(item);
+            }
         }
 
         private CardPanel BuildMemoryCard()
@@ -182,11 +244,13 @@ namespace ZeroProcess
             caption.AutoSize = true;
             caption.Dock = DockStyle.Left;
             caption.TextAlign = ContentAlignment.MiddleLeft;
+            _lblMemCaption = caption;
 
             Label auto = CreateLabel(T(K.AutoRefresh), 8.25f, FontStyle.Regular, Theme.TextDim, Theme.Card);
             auto.AutoSize = true;
             auto.Dock = DockStyle.Right;
             auto.TextAlign = ContentAlignment.MiddleRight;
+            _lblAutoRefresh = auto;
 
             head.Controls.Add(caption);
             head.Controls.Add(auto);
@@ -206,10 +270,10 @@ namespace ZeroProcess
             stats.RowStyles.Add(new RowStyle(SizeType.Absolute, 17f));
             stats.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
 
-            AddStat(stats, 0, T(K.StatTotal), Theme.TextPrimary, out _lblTotalValue);
-            AddStat(stats, 1, T(K.StatUsed), Theme.TextPrimary, out _lblUsedValue);
-            AddStat(stats, 2, T(K.StatAvail), Theme.SuccessSoft, out _lblAvailValue);
-            AddStat(stats, 3, T(K.StatLoad), Theme.Accent, out _lblLoadValue);
+            AddStat(stats, 0, T(K.StatTotal), Theme.TextPrimary, out _lblTotalCaption, out _lblTotalValue);
+            AddStat(stats, 1, T(K.StatUsed), Theme.TextPrimary, out _lblUsedCaption, out _lblUsedValue);
+            AddStat(stats, 2, T(K.StatAvail), Theme.SuccessSoft, out _lblAvailCaption, out _lblAvailValue);
+            AddStat(stats, 3, T(K.StatLoad), Theme.Accent, out _lblLoadCaption, out _lblLoadValue);
 
             _memoryBar = new MemoryBar();
             _memoryBar.Dock = DockStyle.Bottom;
@@ -223,12 +287,13 @@ namespace ZeroProcess
             return card;
         }
 
-        private static void AddStat(TableLayoutPanel stats, int column, string captionText, Color valueColor, out Label valueLabel)
+        private static void AddStat(TableLayoutPanel stats, int column, string captionText, Color valueColor, out Label captionLabel, out Label valueLabel)
         {
             Label caption = CreateLabel(captionText, 8.25f, FontStyle.Regular, Theme.TextMuted, Theme.Card);
             caption.Dock = DockStyle.Fill;
             caption.Margin = new Padding(0);
             caption.TextAlign = ContentAlignment.BottomLeft;
+            captionLabel = caption;
 
             Label value = CreateLabel("—", 17f, FontStyle.Bold, valueColor, Theme.Card);
             value.Dock = DockStyle.Fill;
@@ -288,10 +353,12 @@ namespace ZeroProcess
             Label caption = CreateLabel(T(K.MemoryCaption), 8f, FontStyle.Bold, Theme.AccentSoft, Theme.Card);
             caption.AutoSize = true;
             caption.Location = new Point(16, 12);
+            _lblOptimizeCaption = caption;
 
             Label title = CreateLabel(T(K.OptimizeTitle), 13f, FontStyle.Bold, Theme.TextPrimary, Theme.Card);
             title.AutoSize = true;
             title.Location = new Point(15, 28);
+            _lblOptimizeTitle = title;
 
             Label description = CreateLabel(
                 T(K.OptimizeDescription),
@@ -299,6 +366,7 @@ namespace ZeroProcess
             description.Location = new Point(16, 60);
             description.Size = new Size(CardDesignWidth - 32, 44);
             description.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            _lblOptimizeDescription = description;
 
             _lblMemHint = CreateLabel(T(K.OptimizeHint), 8.25f, FontStyle.Regular, Theme.TextDim, Theme.Card);
             _lblMemHint.Location = new Point(16, 117);
@@ -357,10 +425,12 @@ namespace ZeroProcess
             Label caption = CreateLabel(T(K.CleanupCaption), 8f, FontStyle.Bold, Theme.SuccessSoft, Theme.Card);
             caption.AutoSize = true;
             caption.Location = new Point(16, 12);
+            _lblCleanupCaption = caption;
 
             Label title = CreateLabel(T(K.CleanupTitle), 13f, FontStyle.Bold, Theme.TextPrimary, Theme.Card);
             title.AutoSize = true;
             title.Location = new Point(15, 28);
+            _lblCleanupTitle = title;
 
             _chkTemp = CreateCheckBox(T(K.ChkTemp), new Point(16, 58), new Size(176, 24), true, 0);
             _chkRecycle = CreateCheckBox(T(K.ChkRecycle), new Point(200, 58), new Size(196, 24), false, 1);
@@ -442,6 +512,8 @@ namespace ZeroProcess
             Label caption = CreateLabel(T(K.LogCaption), 8f, FontStyle.Bold, Theme.TextMuted, Theme.Card);
             caption.AutoSize = true;
             caption.Location = new Point(0, 3);
+            _lblLogCaption = caption;
+            _logHeadPanel = head;
 
             _lnkClearLog = new LinkLabel();
             _lnkClearLog.Text = T(K.ClearLog);
@@ -456,10 +528,7 @@ namespace ZeroProcess
             _lnkClearLog.Location = new Point(600, 2);
             _lnkClearLog.LinkClicked += OnClearLogClick;
 
-            head.Resize += delegate
-            {
-                _lnkClearLog.Location = new Point(Math.Max(0, head.ClientSize.Width - _lnkClearLog.Width), 2);
-            };
+            head.Resize += delegate { LayoutLogHead(); };
             head.Controls.Add(caption);
             head.Controls.Add(_lnkClearLog);
 
@@ -488,6 +557,7 @@ namespace ZeroProcess
             panel.Dock = DockStyle.Fill;
             panel.Margin = new Padding(0);
             panel.BackColor = Theme.Background;
+            _footerPanel = panel;
 
             _busyIndicator = new BusyIndicator();
             _busyIndicator.Location = new Point(0, 9);
@@ -503,15 +573,211 @@ namespace ZeroProcess
             _lblFooterHint.TextAlign = ContentAlignment.MiddleRight;
             _lblFooterHint.Location = new Point(600, 3);
 
-            panel.Resize += delegate
-            {
-                _lblFooterHint.Location = new Point(Math.Max(0, panel.ClientSize.Width - _lblFooterHint.Width), 3);
-            };
+            panel.Resize += delegate { LayoutFooter(); };
 
             panel.Controls.Add(_busyIndicator);
             panel.Controls.Add(_lblStatus);
             panel.Controls.Add(_lblFooterHint);
             return panel;
+        }
+
+        // ----- Переключение языка интерфейса -----
+
+        private int MeasureLanguageButton()
+        {
+            using (Font font = new Font(Localization.UiFontFamily, 8.25f, FontStyle.Bold))
+            {
+                Size text = TextRenderer.MeasureText(Localization.NativeName(Localization.Code), font);
+                return Math.Max(96, text.Width + 36);
+            }
+        }
+
+        private void LayoutHeader()
+        {
+            if (_headerPanel == null || _lblAdmin == null)
+            {
+                return;
+            }
+            int width = _headerPanel.ClientSize.Width;
+            _lblAdmin.Location = new Point(Math.Max(0, width - _lblAdmin.Width), 13);
+            if (_btnLanguage != null)
+            {
+                _btnLanguage.Location = new Point(Math.Max(0, _lblAdmin.Left - _btnLanguage.Width - 14), 8);
+            }
+        }
+
+        private void LayoutLogHead()
+        {
+            if (_logHeadPanel == null || _lnkClearLog == null)
+            {
+                return;
+            }
+            _lnkClearLog.Location = new Point(Math.Max(0, _logHeadPanel.ClientSize.Width - _lnkClearLog.Width), 2);
+        }
+
+        private void LayoutFooter()
+        {
+            if (_footerPanel == null || _lblFooterHint == null)
+            {
+                return;
+            }
+            _lblFooterHint.Location = new Point(Math.Max(0, _footerPanel.ClientSize.Width - _lblFooterHint.Width), 3);
+        }
+
+        private void UpdateLanguageMenu()
+        {
+            if (_languageMenu == null)
+            {
+                return;
+            }
+            for (int i = 0; i < _languageMenu.Items.Count; i++)
+            {
+                ToolStripMenuItem item = _languageMenu.Items[i] as ToolStripMenuItem;
+                if (item == null)
+                {
+                    continue;
+                }
+                item.Checked = string.Equals(item.Tag as string, Localization.Code, StringComparison.Ordinal);
+            }
+        }
+
+        private void OnLanguageButtonClick(object sender, EventArgs e)
+        {
+            if (_busy || _btnLanguage == null || _languageMenu == null)
+            {
+                return;
+            }
+            UpdateLanguageMenu();
+            _languageMenu.Show(_btnLanguage, new Point(_btnLanguage.Width, _btnLanguage.Height + 4), ToolStripDropDownDirection.BelowLeft);
+        }
+
+        private void OnLanguageItemClick(object sender, EventArgs e)
+        {
+            ToolStripMenuItem item = sender as ToolStripMenuItem;
+            if (item == null || _busy)
+            {
+                return;
+            }
+            SwitchLanguage(item.Tag as string);
+        }
+
+        private void SwitchLanguage(string code)
+        {
+            if (_busy || string.IsNullOrEmpty(code) || !Localization.IsSupported(code) || code == Localization.Code)
+            {
+                return;
+            }
+
+            bool optimizePlaceholder = _lblOptimizeResult != null &&
+                string.Equals(_lblOptimizeResult.Text, Localization.T(K.OptimizeResultPlaceholder), StringComparison.Ordinal);
+            bool cleanPlaceholder = _lblCleanResult != null &&
+                string.Equals(_lblCleanResult.Text, Localization.T(K.CleanResultPlaceholder), StringComparison.Ordinal);
+
+            Localization.SetLanguage(code);
+            Localization.SavePreference(Localization.Code);
+
+            _hasOptimizeResult = !optimizePlaceholder;
+            _hasCleanResult = !cleanPlaceholder;
+            ApplyLanguage();
+        }
+
+        private void ApplyFonts(Control parent)
+        {
+            for (int i = 0; i < parent.Controls.Count; i++)
+            {
+                Control child = parent.Controls[i];
+                Font old = child.Font;
+                Font replacement = new Font(Localization.UiFontFamily, old.SizeInPoints, old.Style);
+                child.Font = replacement;
+                RichTextBox rtb = child as RichTextBox;
+                if (rtb != null)
+                {
+                    rtb.SelectAll();
+                    rtb.SelectionFont = replacement;
+                    rtb.Select(rtb.TextLength, 0);
+                    rtb.SelectionColor = rtb.ForeColor;
+                }
+                if (child.HasChildren)
+                {
+                    ApplyFonts(child);
+                }
+            }
+        }
+
+        private void ApplyLanguage()
+        {
+            SuspendLayout();
+            try
+            {
+                Font = new Font(Localization.UiFontFamily, 9f);
+                Text = T(K.AppTitle);
+                ApplyFonts(this);
+
+                _lblSubtitle.Text = T(K.Subtitle);
+                if (NativeMethods.IsAdministrator())
+                {
+                    _lblAdmin.Text = T(K.AdminMode);
+                    _lblAdmin.ForeColor = Theme.SuccessSoft;
+                }
+                else
+                {
+                    _lblAdmin.Text = T(K.LimitedMode);
+                    _lblAdmin.ForeColor = Theme.Warning;
+                }
+                _lblMemCaption.Text = T(K.MemoryCaption);
+                _lblAutoRefresh.Text = T(K.AutoRefresh);
+                _lblTotalCaption.Text = T(K.StatTotal);
+                _lblUsedCaption.Text = T(K.StatUsed);
+                _lblAvailCaption.Text = T(K.StatAvail);
+                _lblLoadCaption.Text = T(K.StatLoad);
+                _lblOptimizeCaption.Text = T(K.MemoryCaption);
+                _lblOptimizeTitle.Text = T(K.OptimizeTitle);
+                _lblOptimizeDescription.Text = T(K.OptimizeDescription);
+                _lblMemHint.Text = T(K.OptimizeHint);
+                _btnOptimize.Text = T(K.OptimizeButton);
+                if (!_hasOptimizeResult)
+                {
+                    _lblOptimizeResult.Text = T(K.OptimizeResultPlaceholder);
+                }
+                _lblCleanupCaption.Text = T(K.CleanupCaption);
+                _lblCleanupTitle.Text = T(K.CleanupTitle);
+                _chkTemp.Text = T(K.ChkTemp);
+                _chkRecycle.Text = T(K.ChkRecycle);
+                _chkThumbs.Text = T(K.ChkThumbs);
+                _chkWer.Text = T(K.ChkWer);
+                _btnRefreshEstimate.Text = T(K.RefreshButton);
+                _btnClean.Text = T(K.CleanButton);
+                if (!_hasCleanResult)
+                {
+                    _lblCleanResult.Text = T(K.CleanResultPlaceholder);
+                }
+                _lblLogCaption.Text = T(K.LogCaption);
+                _lnkClearLog.Text = T(K.ClearLog);
+                _lblStatus.Text = T(K.StatusReady);
+                _lblFooterHint.Text = T(K.FooterHint);
+
+                _btnLanguage.Text = Localization.NativeName(Localization.Code);
+                _btnLanguage.AccessibleName = T(K.LanguageLabel);
+                _btnLanguage.Width = MeasureLanguageButton();
+                _languageMenu.Font = new Font(Localization.UiFontFamily, 9f);
+                _languageMenu.AccessibleName = T(K.LanguageLabel);
+                UpdateLanguageMenu();
+
+                LayoutHeader();
+                LayoutLogHead();
+                LayoutFooter();
+                UpdateEstimateLabel();
+                RefreshMemory(false);
+            }
+            finally
+            {
+                ResumeLayout(true);
+            }
+
+            if (_estimate == null && GetSelectedTargets() != CleanupTargets.None)
+            {
+                StartEstimateRefresh(false);
+            }
         }
     }
 }

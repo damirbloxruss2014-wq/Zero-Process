@@ -60,7 +60,7 @@ site\
   robots.txt                            crawler rules
   sitemap.xml                           sitemap
   screenshots.png                       sprite with six localized app screenshots (3 × 2 grid)
-  ZeroProcess-1.1.0-win64-portable.zip  download archive
+  ZeroProcess-1.2.0-win64-portable.zip  download archive
   README.md                             this file (not needed on the hosting)
 ```
 

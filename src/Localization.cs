@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
+using System.IO;
 using System.Reflection;
+using System.Text;
 
 namespace ZeroProcess
 {
@@ -94,12 +96,14 @@ namespace ZeroProcess
         public const string UnitGB = "UnitGB";
         public const string UnitMB = "UnitMB";
         public const string UnitKB = "UnitKB";
+        public const string LanguageLabel = "LanguageLabel";
     }
 
     /// <summary>
     /// Localization for the application interface. The language is chosen at startup:
     /// --lang=en|ru|es|de|fr|zh, then the ZEROPROCESS_LANG environment variable,
-    /// then the Windows display language; English is used when there is no localization.
+    /// then the language saved from the in-app switcher, then the Windows display language;
+    /// English is used when there is no localization.
     /// </summary>
     internal static partial class Localization
     {
@@ -109,9 +113,52 @@ namespace ZeroProcess
         private static CultureInfo _culture = CultureInfo.GetCultureInfo("en-US");
         private static Dictionary<string, string> _strings = Build("en");
         private static string _fontFamily;
+        private static string _preferencePath;
 
         public static string Code { get { return _code; } }
         public static CultureInfo Culture { get { return _culture; } }
+
+        /// <summary>
+        /// Where the in-app language choice is stored: %APPDATA%\ZeroProcess\language.txt.
+        /// The property is settable so tests can use a temporary file.
+        /// </summary>
+        internal static string PreferencePath
+        {
+            get
+            {
+                if (_preferencePath == null)
+                {
+                    string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+                    _preferencePath = Path.Combine(Path.Combine(appData, "ZeroProcess"), "language.txt");
+                }
+                return _preferencePath;
+            }
+            set { _preferencePath = value; }
+        }
+
+        /// <summary>Native name of a language as shown in the language switcher.</summary>
+        public static string NativeName(string code)
+        {
+            switch (Normalize(code))
+            {
+                case "ru": return "Русский";
+                case "es": return "Español";
+                case "de": return "Deutsch";
+                case "fr": return "Français";
+                case "zh": return "中文（简体）";
+                default: return "English";
+            }
+        }
+
+        /// <summary>True when the code is exactly one of the supported language codes.</summary>
+        public static bool IsSupported(string code)
+        {
+            if (string.IsNullOrEmpty(code))
+            {
+                return false;
+            }
+            return Array.IndexOf(Supported, code.Trim().ToLowerInvariant()) >= 0;
+        }
 
         /// <summary>
         /// Font family for the interface. Chinese needs a font with CJK glyphs:
@@ -174,9 +221,55 @@ namespace ZeroProcess
             }
             if (string.IsNullOrEmpty(requested))
             {
+                requested = LoadPreference();
+            }
+            if (string.IsNullOrEmpty(requested))
+            {
                 requested = CultureInfo.CurrentUICulture.Name;
             }
             SetLanguage(requested);
+        }
+
+        /// <summary>Reads the saved in-app language choice; returns null when absent or invalid.</summary>
+        public static string LoadPreference()
+        {
+            try
+            {
+                string path = PreferencePath;
+                if (File.Exists(path))
+                {
+                    string saved = File.ReadAllText(path, Encoding.UTF8).Trim().ToLowerInvariant();
+                    if (IsSupported(saved))
+                    {
+                        return saved;
+                    }
+                }
+            }
+            catch
+            {
+                // An unreadable settings file must not prevent the app from starting.
+            }
+            return null;
+        }
+
+        /// <summary>Saves the in-app language choice. Returns false when the file cannot be written.</summary>
+        public static bool SavePreference(string code)
+        {
+            try
+            {
+                string path = PreferencePath;
+                string directory = Path.GetDirectoryName(path);
+                if (!string.IsNullOrEmpty(directory))
+                {
+                    Directory.CreateDirectory(directory);
+                }
+                File.WriteAllText(path, Normalize(code), new UTF8Encoding(false));
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         public static void SetLanguage(string code)

@@ -40,6 +40,10 @@ namespace ZeroProcess
         {
             _refreshTimer.Stop();
             _refreshTimer.Dispose();
+            if (_languageMenu != null)
+            {
+                _languageMenu.Close();
+            }
         }
 
         // ----- Оперативная память -----
@@ -107,6 +111,7 @@ namespace ZeroProcess
                 {
                     _lblOptimizeResult.ForeColor = Theme.LogSuccess;
                     _lblOptimizeResult.Text = F(K.OptSuccessLabel, freed, beforeAfter);
+                    _hasOptimizeResult = true;
                     AppendLog(F(K.OptSuccessLog, freed, beforeAfter, processes), Theme.LogSuccess);
                 }
                 else
@@ -118,6 +123,7 @@ namespace ZeroProcess
                     _lblOptimizeResult.Text = result.StandbyRequiresAdmin
                         ? T(K.OptStandbyNoAdminLabel)
                         : T(K.OptStandbyFailedLabel);
+                    _hasOptimizeResult = true;
 
                     AppendLog(F(K.OptWarningLog, freed, beforeAfter, processes, reason), Theme.LogWarning);
                 }
@@ -127,6 +133,7 @@ namespace ZeroProcess
                 failed = true;
                 _lblOptimizeResult.ForeColor = Theme.LogError;
                 _lblOptimizeResult.Text = T(K.OptFailedLabel);
+                _hasOptimizeResult = true;
                 AppendLog(F(K.OptFailedLog, ex.Message), Theme.LogError);
                 MessageBox.Show(this, F(K.OptFailedDialog, ex.Message),
                     "Zero Process", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -254,6 +261,7 @@ namespace ZeroProcess
                 {
                     _lblCleanResult.ForeColor = Theme.TextMuted;
                     _lblCleanResult.Text = T(K.CleanNothingLabel);
+                    _hasCleanResult = true;
                     AppendLog(T(K.CleanNothingLog), Theme.LogInfo);
                 }
                 else
@@ -285,6 +293,7 @@ namespace ZeroProcess
                     }
                     _lblCleanResult.Text = labelText;
                     _lblCleanResult.ForeColor = warning ? Theme.Warning : Theme.LogSuccess;
+                    _hasCleanResult = true;
 
                     AppendLog(F(K.CleanDoneLog, summary),
                         warning ? Theme.LogWarning : Theme.LogSuccess);
@@ -299,6 +308,7 @@ namespace ZeroProcess
                 failed = true;
                 _lblCleanResult.ForeColor = Theme.LogError;
                 _lblCleanResult.Text = T(K.CleanFailedLabel);
+                _hasCleanResult = true;
                 AppendLog(F(K.CleanFailedLog, ex.Message), Theme.LogError);
                 MessageBox.Show(this, F(K.CleanFailedDialog, ex.Message),
                     "Zero Process", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -418,6 +428,14 @@ namespace ZeroProcess
             _chkRecycle.Enabled = !busy;
             _chkThumbs.Enabled = !busy;
             _chkWer.Enabled = !busy;
+            if (_btnLanguage != null)
+            {
+                _btnLanguage.Enabled = !busy;
+            }
+            if (busy && _languageMenu != null)
+            {
+                _languageMenu.Close();
+            }
 
             _lblStatus.Text = status ?? string.Empty;
             if (busy)

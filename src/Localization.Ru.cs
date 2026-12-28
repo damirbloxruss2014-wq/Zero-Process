@@ -10,6 +10,7 @@ namespace ZeroProcess
             {
                 { K.AppTitle, "Zero Process — очистка и оптимизация памяти" },
                 { K.Subtitle, "Оптимизатор и очиститель памяти Windows" },
+                { K.LanguageLabel, "Язык интерфейса" },
                 { K.AdminMode, "●  Режим администратора" },
                 { K.LimitedMode, "●  Ограниченный режим" },
                 { K.MemoryCaption, "ОПЕРАТИВНАЯ ПАМЯТЬ" },

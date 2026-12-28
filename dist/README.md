@@ -1,4 +1,4 @@
-# Zero Process 1.1
+# Zero Process 1.2
 
 Portable memory optimizer and cleaner for Windows 10/11 (x64). One file, `ZeroProcess.exe`: no installation, ads, network access or telemetry. The interface is available in six languages: English, Russian, Spanish, German, French and Simplified Chinese.
 
@@ -6,9 +6,10 @@ Portable memory optimizer and cleaner for Windows 10/11 (x64). One file, `ZeroPr
 
 ## Interface languages
 
-- By default the app uses the Windows display language. If there is no translation for that language, the interface is in English.
 - Supported languages: English (`en`), Russian (`ru`), Spanish (`es`), German (`de`), French (`fr`), Simplified Chinese (`zh`).
-- To force a language, pass `--lang=xx` on the command line, for example `ZeroProcess.exe --lang=ru`, or set the `ZEROPROCESS_LANG` environment variable (`en`, `ru`, `es`, `de`, `fr`, `zh`).
+- To change the language, click the language button in the top-right corner of the window (it shows the current language, for example `English ▾`) and pick one of the six languages. The new language is applied immediately, without restarting the app, and is saved to `%APPDATA%\ZeroProcess\language.txt` for the next launch.
+- On the very first launch the app uses the Windows display language. If there is no translation for that language, the interface is in English.
+- To force a language without changing the saved choice, pass `--lang=xx` on the command line, for example `ZeroProcess.exe --lang=ru`, or set the `ZEROPROCESS_LANG` environment variable (`en`, `ru`, `es`, `de`, `fr`, `zh`). These take priority over the saved in-app choice.
 
 ## What it does
 
@@ -21,7 +22,7 @@ Portable memory optimizer and cleaner for Windows 10/11 (x64). One file, `ZeroPr
   - **Windows Error Reporting** — contents of `%ProgramData%\Microsoft\Windows\WER\{ReportArchive,ReportQueue,Temp}` and `%LOCALAPPDATA%\Microsoft\Windows\WER\{ReportArchive,ReportQueue,Temp}`.
 - **Size estimate** — “Can free: ≈ …” for the selected categories, a **Recalculate** button and a confirmation prompt before anything is deleted.
 - **Activity log** with per-category results and the number of skipped files that were in use.
-- **Six interface languages** that follow the Windows display language (see above).
+- **Six interface languages** with a language switcher right in the window (see above).
 
 ## What it does not do
 
@@ -52,6 +53,7 @@ How to use:
 - **Optimize memory** — click once; the result appears in the card and in the log after 1–2 seconds. No need to repeat it often.
 - **Clean selected** — tick the categories, click **Recalculate** if you want a fresh estimate, then click **Clean selected** and confirm. Enable the Recycle Bin checkbox only if you are ready to empty it permanently.
 - **Clear log** — removes entries from the bottom panel (does not affect how the app works).
+- **Language** — click the language button in the top-right corner and choose one of the six languages; the choice is remembered.
 
 ## Build from source
 
@@ -87,4 +89,4 @@ What to avoid: “boosters” with pushy ads and subscriptions, “registry clea
 
 - Source code on GitHub: <https://github.com/damirbloxruss2014-wq/Zero-Process>
 - License: MIT — you can freely use, modify and redistribute the program as long as the copyright notice is preserved.
-- Verify the integrity of `ZeroProcess.exe` (v1.1.0) with SHA-256: `CC164F8F8B663FB1549FACBABFC3EEACD6D951F7D0A3DCFD14A67583273F73B9`.
+- Verify the integrity of `ZeroProcess.exe` (v1.2.0) with SHA-256: `F5068C78972C745CE09E50ACB6371369D1B316739B62E0C66C2DAA2315605A4B`.
