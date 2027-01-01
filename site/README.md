@@ -60,15 +60,19 @@ site\
   robots.txt                            crawler rules
   sitemap.xml                           sitemap
   screenshots.png                       sprite with six localized app screenshots (3 × 2 grid)
-  ZeroProcess-1.2.0-win64-portable.zip  download archive
+  ZeroProcess-1.2.0-win64-portable.zip  Zero Process download archive
+  coderecall.png                        CodeRecall screenshot for the "Details" window
+  CodeRecall-1.0.0-win64-portable.zip   CodeRecall download archive
   README.md                             this file (not needed on the hosting)
 ```
 
-All eight files except `README.md` form the deployable set. `screenshots.png` is 2808 × 1358 px: six 936 × 679 screenshots in row-major order `en, ru, es, de, fr, zh`. The individual PNGs live in `..\docs\screenshots\` (`main.png` for English, `main-<lang>.png` for the rest).
+All files except `README.md` form the deployable set. `screenshots.png` is 2808 × 1358 px: six 936 × 679 screenshots in row-major order `en, ru, es, de, fr, zh`. The individual PNGs live in `..\docs\screenshots\` (`main.png` for English, `main-<lang>.png` for the rest).
 
 The SVG icon sources are in `..\assets\` (`logo.svg`, `favicon.svg`, `zero-process.svg`). They are already inlined into `index.html` and `projects.js`; there is no need to upload them separately.
 
 ## Adding a new project
+
+The catalog currently contains two projects: `zero-process` and `coderecall` (added in 1.0.0, archive `CodeRecall-1.0.0-win64-portable.zip`, screenshot `coderecall.png`, source <https://github.com/damirbloxruss2014-wq/CodeRecall>).
 
 1. Put the program archive into `site\` (next to `index.html`).
    - If you update an existing project, replace the old archive with the new file and update `fileName`, `downloadUrl` and `content.*.sizeLabel` / `meta` in `projects.js`.
@@ -195,7 +199,7 @@ If the site address changes (when connecting a custom domain), update the links 
 ## Notes
 
 - There are no secrets or keys in the site files.
-- Feedback: `zeroprocessfaq@gmail.com` — `mailto:` links are in `index.html` (footer and FAQ), in `projects.js` (FAQ answers and modal feedback strings) and in `app.js` (`FEEDBACK_EMAIL` constant at the top).
+- Feedback: `zeroprocessfaq@gmail.com` (the same address for all projects) — `mailto:` links are in `index.html` (footer and FAQ), in `projects.js` (FAQ answers and modal feedback strings) and in `app.js` (`FEEDBACK_EMAIL` constant at the top).
 - The site uses no database and no server-side code: everything lives in `site`.
 - No external fonts, CDNs, trackers or ad scripts.
 - The only browser storage is the `zp-lang` key in `localStorage`, which remembers the chosen language.
