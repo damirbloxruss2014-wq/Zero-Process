@@ -62,7 +62,7 @@ site\
   screenshots.png                       sprite with six localized app screenshots (3 × 2 grid)
   ZeroProcess-1.2.0-win64-portable.zip  Zero Process download archive
   coderecall.png                        CodeRecall screenshot for the "Details" window
-  CodeRecall-1.0.0-win64-portable.zip   CodeRecall download archive
+  CodeRecall-1.1.0-win64-portable.zip   CodeRecall download archive
   README.md                             this file (not needed on the hosting)
 ```
 
@@ -72,7 +72,7 @@ The SVG icon sources are in `..\assets\` (`logo.svg`, `favicon.svg`, `zero-proce
 
 ## Adding a new project
 
-The catalog currently contains two projects: `zero-process` and `coderecall` (added in 1.0.0, archive `CodeRecall-1.0.0-win64-portable.zip`, screenshot `coderecall.png`, source <https://github.com/damirbloxruss2014-wq/CodeRecall>).
+The catalog currently contains two projects: `zero-process` and `coderecall` (added in 1.0.0, updated to 1.1.0 with the English/Russian language selector, archive `CodeRecall-1.1.0-win64-portable.zip`, screenshot `coderecall.png`, source <https://github.com/damirbloxruss2014-wq/CodeRecall>).
 
 1. Put the program archive into `site\` (next to `index.html`).
    - If you update an existing project, replace the old archive with the new file and update `fileName`, `downloadUrl` and `content.*.sizeLabel` / `meta` in `projects.js`.

@@ -1075,30 +1075,31 @@ window.SITE_PROJECTS = [
   {
     id: "coderecall",
     name: "CodeRecall",
-    version: "1.0.0",
+    version: "1.1.0",
     icon: "data:image/png;base64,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",
     platforms: ["Windows 10/11 x64"],
-    fileName: "CodeRecall-1.0.0-win64-portable.zip",
-    downloadUrl: "CodeRecall-1.0.0-win64-portable.zip",
+    fileName: "CodeRecall-1.1.0-win64-portable.zip",
+    downloadUrl: "CodeRecall-1.1.0-win64-portable.zip",
     repoUrl: "https://github.com/damirbloxruss2014-wq/CodeRecall",
     screenshot: "coderecall.png",
     exeName: "CodeRecall.exe",
-    sha256: "382C2AEE8C061A0B6BE4D149DE921FAAF95A06EB4CFD129F9F18AEB5A51CCD26",
+    sha256: "BDC17A08AC239A271D03DE5B8D03868753E983EDD9894FADB3CC5C8727C607DB",
     content: {
       en: {
         category: "Education",
         tagline: "Python basics trainer with spaced repetition",
         summary: "A portable offline app for learning Python from scratch: short theory, 144 exercises of 7 types, spaced repetition and automatic code checks. Single executable, no installation, ads or telemetry.",
-        description: "CodeRecall is a portable offline trainer for Windows 10/11 x64 that helps you learn Python basics and remember them over time. The course has 6 modules, 22 lessons, 45 theory cards and 144 exercises: multiple choice, predict the output, assemble code from lines, fill in the blanks, find the buggy line, write code with automated tests and active recall. Spaced repetition brings tasks back just before you would forget them. Interface in Russian, source code open on GitHub under the MIT license.",
+        description: "CodeRecall is a portable offline trainer for Windows 10/11 x64 that helps you learn Python basics and remember them over time. The course has 6 modules, 22 lessons, 45 theory cards and 144 exercises: multiple choice, predict the output, assemble code from lines, fill in the blanks, find the buggy line, write code with automated tests and active recall. Spaced repetition brings tasks back just before you would forget them. Interface and course in English and Russian, source code open on GitHub under the MIT license.",
         features: [
           "Python course from scratch: 6 modules, 22 lessons, 144 exercises",
           "7 exercise types, including auto-checked code tasks",
           "Spaced repetition (SM-2-lite) and active recall",
           "Daily goal, XP, streaks and progress statistics",
-          "Cheat sheet with 37 reference cards and search"
+          "Cheat sheet with 37 reference cards and search",
+          "English and Russian interface with a language selector"
         ],
-        meta: ["Windows 10/11 x64", "769 KB archive", "No installation", "MIT license"],
-        sizeLabel: "769 KB",
+        meta: ["Windows 10/11 x64", "803 KB archive", "No installation", "MIT license"],
+        sizeLabel: "803 KB",
         sections: [
           {
             title: "What it does",
@@ -1108,7 +1109,7 @@ window.SITE_PROJECTS = [
               "Spaced repetition (SM-2-lite): every task has its own next-review date; correct answers stretch the interval and mistakes bring the task back sooner.",
               "Active recall first: you answer before seeing the explanation. The \"Show solution\" button reveals the answer honestly without counting the task as solved.",
               "Daily goal, XP, streaks, a 14-day activity chart, module progress, weak spots and first-try accuracy; 37 reference cards in the cheat sheet.",
-              "Interface in Russian with 90-125% font scale. Progress is stored locally in %APPDATA%\\CodeRecall\\progress.txt and can be exported from Settings."
+              "Interface and course in English and Russian with 90-125% font scale. Progress is stored locally in %APPDATA%\\CodeRecall\\progress.txt and can be exported from Settings."
             ]
           },
           {
@@ -1128,27 +1129,28 @@ window.SITE_PROJECTS = [
               "Python 3.9+ is required only for automatic code checks (detected as python, py -3 or python3). Theory, quizzes, predict, line assembly, bug hunts, recall and reviews work without it.",
               "Your code is not sandboxed: it runs locally on this PC with a 6-second timeout per test. Only run your own study solutions.",
               "No installation, no administrator rights, no ads, no telemetry and no internet access.",
-              "Archive contents: CodeRecall.exe, README.md, LICENSE and screenshots. The interface is currently Russian only."
+              "Archive contents: CodeRecall.exe, README.md, LICENSE and screenshots. Interface and course in English and Russian."
             ]
           }
         ],
-        note: "Python 3 is needed only for automatic code checks; everything else works without it. The app runs your code locally without a sandbox. The interface is Russian only for now.",
+        note: "Python 3 is needed only for automatic code checks; everything else works without it. The app runs your code locally without a sandbox. Interface and course in English and Russian.",
         screenshotAlt: "CodeRecall main window: daily goal, day streak and the Continue learning button"
       },
       ru: {
         category: "Образование",
         tagline: "Тренажёр основ Python с интервальным повторением",
         summary: "Портативное офлайн-приложение для изучения Python с нуля: короткая теория, 144 задания семи типов, интервальное повторение и автопроверка кода. Один exe, без установки, рекламы и телеметрии.",
-        description: "CodeRecall - портативный офлайн-тренажёр для Windows 10/11 x64, который помогает выучить основы Python и не растерять знания со временем. В курсе 6 модулей, 22 урока, 45 карточек теории и 144 задания: выбор ответа, предсказание вывода, сборка кода из строк, заполнение пропусков, поиск ошибочной строки, написание кода с автопроверкой тестами и активное припоминание. Интервальное повторение возвращает задания перед забыванием. Интерфейс на русском языке, исходный код открыт на GitHub под лицензией MIT.",
+        description: "CodeRecall - портативный офлайн-тренажёр для Windows 10/11 x64, который помогает выучить основы Python и не растерять знания со временем. В курсе 6 модулей, 22 урока, 45 карточек теории и 144 задания: выбор ответа, предсказание вывода, сборка кода из строк, заполнение пропусков, поиск ошибочной строки, написание кода с автопроверкой тестами и активное припоминание. Интервальное повторение возвращает задания перед забыванием. Интерфейс и курс на русском и английском языках, исходный код открыт на GitHub под лицензией MIT.",
         features: [
           "Курс Python с нуля: 6 модулей, 22 урока, 144 задания",
           "7 типов заданий, включая код с автопроверкой тестами",
           "Интервальное повторение (SM-2-lite) и активное припоминание",
           "Ежедневная цель, XP, серия дней и статистика прогресса",
-          "Шпаргалка с 37 карточками-справочниками и поиском"
+          "Шпаргалка с 37 карточками-справочниками и поиском",
+          "Русский и английский интерфейс с переключателем языка"
         ],
-        meta: ["Windows 10/11 x64", "Архив 769 КБ", "Без установки", "Лицензия MIT"],
-        sizeLabel: "769 КБ",
+        meta: ["Windows 10/11 x64", "Архив 803 КБ", "Без установки", "Лицензия MIT"],
+        sizeLabel: "803 КБ",
         sections: [
           {
             title: "Что умеет",
@@ -1158,7 +1160,7 @@ window.SITE_PROJECTS = [
               "Интервальное повторение (SM-2-lite): у каждого задания своя дата следующего показа; верный ответ увеличивает интервал, ошибка возвращает задание раньше.",
               "Сначала активное припоминание: ответ, потом разбор. Кнопка «Показать решение» честно показывает ответ и не засчитывает задание как решённое.",
               "Ежедневная цель, XP, серия дней, 14-дневный график активности, прогресс по модулям, слабые места и точность с первой попытки; 37 карточек в шпаргалке.",
-              "Русский интерфейс с масштабом шрифта 90-125%. Прогресс хранится локально в %APPDATA%\\CodeRecall\\progress.txt и экспортируется из настроек."
+              "Русский и английский интерфейс и курс с масштабом шрифта 90-125%. Прогресс хранится локально в %APPDATA%\\CodeRecall\\progress.txt и экспортируется из настроек."
             ]
           },
           {
@@ -1178,27 +1180,28 @@ window.SITE_PROJECTS = [
               "Python 3.9+ нужен только для автопроверки кода (находится как python, py -3 или python3). Теория, тесты, предсказание вывода, сборка из строк, поиск ошибок, задания «Вспомни» и повторения работают без него.",
               "Код не изолирован в песочнице: он запускается локально на этом компьютере с таймаутом 6 секунд на тест. Запускай только собственные учебные решения.",
               "Без установки, без прав администратора, без рекламы, телеметрии и доступа в интернет.",
-              "В архиве: CodeRecall.exe, README.md, LICENSE и скриншоты. Интерфейс пока только на русском языке."
+              "В архиве: CodeRecall.exe, README.md, LICENSE и скриншоты. Интерфейс и курс на русском и английском языках."
             ]
           }
         ],
-        note: "Python 3 нужен только для автопроверки кода, остальное работает без него. Код запускается локально без песочницы. Интерфейс пока только на русском.",
+        note: "Python 3 нужен только для автопроверки кода, остальное работает без него. Код запускается локально без песочницы. Интерфейс и курс на русском и английском языках.",
         screenshotAlt: "Главный экран CodeRecall: ежедневная цель, серия дней и кнопка «Продолжить обучение»"
       },
       es: {
         category: "Educación",
         tagline: "Entrenador de fundamentos de Python con repetición espaciada",
         summary: "Aplicación portátil y sin conexión para aprender Python desde cero: teoría breve, 144 ejercicios de 7 tipos, repetición espaciada y comprobación automática de código. Un solo ejecutable, sin instalación, anuncios ni telemetría.",
-        description: "CodeRecall es un entrenador portátil y sin conexión para Windows 10/11 x64 que ayuda a aprender los fundamentos de Python y a recordarlos con el tiempo. El curso tiene 6 módulos, 22 lecciones, 45 tarjetas de teoría y 144 ejercicios: opción múltiple, predecir la salida, ensamblar código a partir de líneas, rellenar huecos, encontrar la línea con error, escribir código con pruebas automáticas y recuerdo activo. La repetición espaciada devuelve las tareas antes de que se olviden. Interfaz en ruso, código fuente abierto en GitHub con licencia MIT.",
+        description: "CodeRecall es un entrenador portátil y sin conexión para Windows 10/11 x64 que ayuda a aprender los fundamentos de Python y a recordarlos con el tiempo. El curso tiene 6 módulos, 22 lecciones, 45 tarjetas de teoría y 144 ejercicios: opción múltiple, predecir la salida, ensamblar código a partir de líneas, rellenar huecos, encontrar la línea con error, escribir código con pruebas automáticas y recuerdo activo. La repetición espaciada devuelve las tareas antes de que se olviden. Interfaz y curso en inglés y ruso, código fuente abierto en GitHub con licencia MIT.",
         features: [
           "Curso de Python desde cero: 6 módulos, 22 lecciones, 144 ejercicios",
           "7 tipos de ejercicios, incluidos retos de código con pruebas automáticas",
           "Repetición espaciada (SM-2-lite) y recuerdo activo",
           "Objetivo diario, XP, rachas y estadísticas de progreso",
-          "Chuleta con 37 tarjetas de referencia y búsqueda"
+          "Chuleta con 37 tarjetas de referencia y búsqueda",
+          "Interfaz en inglés y ruso con selector de idioma"
         ],
-        meta: ["Windows 10/11 x64", "Archivo de 769 KB", "Sin instalación", "Licencia MIT"],
-        sizeLabel: "769 KB",
+        meta: ["Windows 10/11 x64", "Archivo de 803 KB", "Sin instalación", "Licencia MIT"],
+        sizeLabel: "803 KB",
         sections: [
           {
             title: "Qué hace",
@@ -1208,7 +1211,7 @@ window.SITE_PROJECTS = [
               "Repetición espaciada (SM-2-lite): cada tarea tiene su propia fecha de próximo repaso; los aciertos alargan el intervalo y los errores hacen que vuelva antes.",
               "Primero el recuerdo activo: respondes antes de ver la explicación. El botón «Mostrar solución» enseña la respuesta sin contar la tarea como resuelta.",
               "Objetivo diario, XP, rachas, gráfico de actividad de 14 días, progreso por módulo, puntos débiles y precisión al primer intento; 37 tarjetas de referencia en la chuleta.",
-              "Interfaz en ruso con escala de fuente del 90-125%. El progreso se guarda localmente en %APPDATA%\\CodeRecall\\progress.txt y se puede exportar desde Ajustes."
+              "Interfaz y curso en inglés y ruso con escala de fuente del 90-125%. El progreso se guarda localmente en %APPDATA%\\CodeRecall\\progress.txt y se puede exportar desde Ajustes."
             ]
           },
           {
@@ -1228,27 +1231,28 @@ window.SITE_PROJECTS = [
               "Python 3.9+ solo es necesario para la comprobación automática de código (se detecta como python, py -3 o python3). La teoría, los cuestionarios, la predicción, el ensamblaje de líneas, la búsqueda de errores, el recuerdo y los repasos funcionan sin él.",
               "El código no está aislado en una sandbox: se ejecuta localmente en este equipo con un límite de 6 segundos por prueba. Ejecuta solo tus propias soluciones de estudio.",
               "Sin instalación, sin permisos de administrador, sin anuncios, telemetría ni acceso a internet.",
-              "Contenido del archivo: CodeRecall.exe, README.md, LICENSE y capturas. La interfaz por ahora solo está en ruso."
+              "Contenido del archivo: CodeRecall.exe, README.md, LICENSE y capturas. Interfaz y curso en inglés y ruso."
             ]
           }
         ],
-        note: "Python 3 solo hace falta para la comprobación automática de código; el resto funciona sin él. El código se ejecuta localmente sin sandbox. La interfaz por ahora está solo en ruso.",
+        note: "Python 3 solo hace falta para la comprobación automática de código; el resto funciona sin él. El código se ejecuta localmente sin sandbox. Interfaz y curso en inglés y ruso.",
         screenshotAlt: "Ventana principal de CodeRecall: objetivo diario, racha de días y botón Continuar aprendiendo"
       },
       de: {
         category: "Bildung",
         tagline: "Python-Grundlagentrainer mit verteilter Wiederholung",
         summary: "Portable Offline-App zum Lernen von Python von Grund auf: kurze Theorie, 144 Übungen in 7 Typen, verteilte Wiederholung und automatische Code-Prüfung. Eine einzelne EXE, ohne Installation, Werbung oder Telemetrie.",
-        description: "CodeRecall ist ein portabler Offline-Trainer für Windows 10/11 x64, der die Grundlagen von Python vermittelt und langfristig im Gedächtnis hält. Der Kurs umfasst 6 Module, 22 Lektionen, 45 Theoriekarten und 144 Übungen: Multiple Choice, Ausgabe vorhersagen, Code aus Zeilen zusammensetzen, Lücken füllen, fehlerhafte Zeile finden, Code mit automatischen Tests schreiben und aktives Abrufen. Verteilte Wiederholung bringt Aufgaben zurück, bevor man sie vergisst. Oberfläche auf Russisch, Quellcode offen auf GitHub unter MIT-Lizenz.",
+        description: "CodeRecall ist ein portabler Offline-Trainer für Windows 10/11 x64, der die Grundlagen von Python vermittelt und langfristig im Gedächtnis hält. Der Kurs umfasst 6 Module, 22 Lektionen, 45 Theoriekarten und 144 Übungen: Multiple Choice, Ausgabe vorhersagen, Code aus Zeilen zusammensetzen, Lücken füllen, fehlerhafte Zeile finden, Code mit automatischen Tests schreiben und aktives Abrufen. Verteilte Wiederholung bringt Aufgaben zurück, bevor man sie vergisst. Oberfläche und Kurs auf Englisch und Russisch, Quellcode offen auf GitHub unter MIT-Lizenz.",
         features: [
           "Python-Kurs von Grund auf: 6 Module, 22 Lektionen, 144 Übungen",
           "7 Aufgabentypen, darunter Codieren mit automatischen Tests",
           "Verteilte Wiederholung (SM-2-lite) und aktives Abrufen",
           "Tagesziel, XP, Serien und Fortschrittsstatistiken",
-          "Spickzettel mit 37 Nachschlagekarten und Suche"
+          "Spickzettel mit 37 Nachschlagekarten und Suche",
+          "Englische und russische Oberfläche mit Sprachauswahl"
         ],
-        meta: ["Windows 10/11 x64", "Archiv 769 KB", "Ohne Installation", "MIT-Lizenz"],
-        sizeLabel: "769 KB",
+        meta: ["Windows 10/11 x64", "Archiv 803 KB", "Ohne Installation", "MIT-Lizenz"],
+        sizeLabel: "803 KB",
         sections: [
           {
             title: "Was es kann",
@@ -1258,7 +1262,7 @@ window.SITE_PROJECTS = [
               "Verteilte Wiederholung (SM-2-lite): Jede Aufgabe hat ihr eigenes nächstes Wiederholungsdatum; richtige Antworten verlängern den Abstand, Fehler holen sie früher zurück.",
               "Erst aktives Abrufen: Du antwortest, bevor du die Erklärung siehst. Die Schaltfläche „Lösung zeigen“ zeigt die Antwort ehrlich an und zählt die Aufgabe nicht als gelöst.",
               "Tagesziel, XP, Serien, 14-Tage-Aktivitätsdiagramm, Fortschritt pro Modul, Schwachstellen und Trefferquote beim ersten Versuch; 37 Nachschlagekarten im Spickzettel.",
-              "Russische Oberfläche mit Schriftgröße 90-125 %. Der Fortschritt liegt lokal in %APPDATA%\\CodeRecall\\progress.txt und lässt sich in den Einstellungen exportieren."
+              "Englische und russische Oberfläche und Kurs mit Schriftgröße 90-125 %. Der Fortschritt liegt lokal in %APPDATA%\\CodeRecall\\progress.txt und lässt sich in den Einstellungen exportieren."
             ]
           },
           {
@@ -1278,27 +1282,28 @@ window.SITE_PROJECTS = [
               "Python 3.9+ wird nur für die automatische Code-Prüfung benötigt (erkannt als python, py -3 oder python3). Theorie, Quiz, Vorhersage, Zeilenbau, Fehlersuche, Abrufaufgaben und Wiederholungen funktionieren ohne.",
               "Der Code läuft nicht in einer Sandbox: Er wird lokal auf diesem PC mit 6 Sekunden Zeitlimit pro Test ausgeführt. Starte nur eigene Übungslösungen.",
               "Keine Installation, keine Administratorrechte, keine Werbung, Telemetrie oder Internetverbindung.",
-              "Archivinhalt: CodeRecall.exe, README.md, LICENSE und Screenshots. Die Oberfläche ist derzeit nur auf Russisch."
+              "Archivinhalt: CodeRecall.exe, README.md, LICENSE und Screenshots. Oberfläche und Kurs auf Englisch und Russisch."
             ]
           }
         ],
-        note: "Python 3 wird nur für die automatische Code-Prüfung gebraucht; alles andere funktioniert ohne. Der Code läuft lokal ohne Sandbox. Die Oberfläche ist vorerst nur auf Russisch.",
+        note: "Python 3 wird nur für die automatische Code-Prüfung gebraucht; alles andere funktioniert ohne. Der Code läuft lokal ohne Sandbox. Oberfläche und Kurs auf Englisch und Russisch.",
         screenshotAlt: "CodeRecall-Hauptfenster: Tagesziel, Tagesserie und Schaltfläche „Weiterlernen“"
       },
       fr: {
         category: "Éducation",
         tagline: "Entraîneur des bases de Python avec répétition espacée",
         summary: "Application portable et hors ligne pour apprendre Python depuis zéro : théorie courte, 144 exercices de 7 types, répétition espacée et vérification automatique du code. Un seul exécutable, sans installation, publicité ni télémétrie.",
-        description: "CodeRecall est un entraîneur portable et hors ligne pour Windows 10/11 x64 qui aide à apprendre les bases de Python et à les retenir dans le temps. Le cours comprend 6 modules, 22 leçons, 45 fiches de théorie et 144 exercices : choix multiple, prédire la sortie, assembler du code à partir de lignes, remplir les blancs, trouver la ligne erronée, écrire du code avec des tests automatiques et rappel actif. La répétition espacée ramène les tâches juste avant l'oubli. Interface en russe, code source ouvert sur GitHub sous licence MIT.",
+        description: "CodeRecall est un entraîneur portable et hors ligne pour Windows 10/11 x64 qui aide à apprendre les bases de Python et à les retenir dans le temps. Le cours comprend 6 modules, 22 leçons, 45 fiches de théorie et 144 exercices : choix multiple, prédire la sortie, assembler du code à partir de lignes, remplir les blancs, trouver la ligne erronée, écrire du code avec des tests automatiques et rappel actif. La répétition espacée ramène les tâches juste avant l'oubli. Interface et cours en anglais et en russe, code source ouvert sur GitHub sous licence MIT.",
         features: [
           "Cours de Python depuis zéro : 6 modules, 22 leçons, 144 exercices",
           "7 types d'exercices, dont des tâches de code vérifiées automatiquement",
           "Répétition espacée (SM-2-lite) et rappel actif",
           "Objectif quotidien, XP, séries et statistiques de progression",
-          "Aide-mémoire avec 37 fiches de référence et recherche"
+          "Aide-mémoire avec 37 fiches de référence et recherche",
+          "Interface en anglais et en russe avec sélecteur de langue"
         ],
-        meta: ["Windows 10/11 x64", "Archive 769 Ko", "Sans installation", "Licence MIT"],
-        sizeLabel: "769 Ko",
+        meta: ["Windows 10/11 x64", "Archive 803 Ko", "Sans installation", "Licence MIT"],
+        sizeLabel: "803 Ko",
         sections: [
           {
             title: "Ce qu'il fait",
@@ -1308,7 +1313,7 @@ window.SITE_PROJECTS = [
               "Répétition espacée (SM-2-lite) : chaque tâche a sa propre date de révision ; les bonnes réponses allongent l'intervalle, les erreurs la ramènent plus tôt.",
               "Rappel actif d'abord : vous répondez avant de voir l'explication. Le bouton « Afficher la solution » révèle la réponse honnêtement sans compter la tâche comme résolue.",
               "Objectif quotidien, XP, séries, graphique d'activité sur 14 jours, progression par module, points faibles et précision au premier essai ; 37 fiches de référence dans l'aide-mémoire.",
-              "Interface en russe avec échelle de police de 90 à 125 %. La progression est stockée localement dans %APPDATA%\\CodeRecall\\progress.txt et peut être exportée depuis les paramètres."
+              "Interface et cours en anglais et en russe avec échelle de police de 90 à 125 %. La progression est stockée localement dans %APPDATA%\\CodeRecall\\progress.txt et peut être exportée depuis les paramètres."
             ]
           },
           {
@@ -1328,27 +1333,28 @@ window.SITE_PROJECTS = [
               "Python 3.9+ n'est nécessaire que pour la vérification automatique du code (détecté comme python, py -3 ou python3). La théorie, les quiz, la prédiction, l'assemblage de lignes, la chasse aux erreurs, le rappel et les révisions fonctionnent sans lui.",
               "Le code n'est pas isolé dans un bac à sable : il s'exécute localement sur ce PC avec un délai de 6 secondes par test. N'exécutez que vos propres solutions d'entraînement.",
               "Sans installation, sans droits administrateur, sans publicité, télémétrie ni accès à Internet.",
-              "Contenu de l'archive : CodeRecall.exe, README.md, LICENSE et captures d'écran. L'interface est pour l'instant uniquement en russe."
+              "Contenu de l'archive : CodeRecall.exe, README.md, LICENSE et captures d'écran. Interface et cours en anglais et en russe."
             ]
           }
         ],
-        note: "Python 3 n'est nécessaire que pour la vérification automatique du code ; le reste fonctionne sans lui. Le code s'exécute localement sans bac à sable. L'interface est pour l'instant uniquement en russe.",
+        note: "Python 3 n'est nécessaire que pour la vérification automatique du code ; le reste fonctionne sans lui. Le code s'exécute localement sans bac à sable. Interface et cours en anglais et en russe.",
         screenshotAlt: "Fenêtre principale de CodeRecall : objectif quotidien, série de jours et bouton Continuer l'apprentissage"
       },
       zh: {
         category: "教育",
         tagline: "带间隔重复的 Python 基础训练器",
         summary: "便携离线学习应用，帮助你从零学习 Python：简短理论、7 种类型共 144 道练习、间隔重复和代码自动检查。单个可执行文件，无需安装，无广告、无遥测。",
-        description: "CodeRecall 是一款适用于 Windows 10/11 x64 的便携离线训练器，帮助学习 Python 基础并长期记住。课程包含 6 个模块、22 节课、45 张理论卡片和 144 道练习：选择题、预测输出、代码排序、填空、找错误行、带自动测试的编程题以及主动回忆。间隔重复会在你即将遗忘时安排复习。界面为俄语，源代码在 GitHub 上以 MIT 许可证开源。",
+        description: "CodeRecall 是一款适用于 Windows 10/11 x64 的便携离线训练器，帮助学习 Python 基础并长期记住。课程包含 6 个模块、22 节课、45 张理论卡片和 144 道练习：选择题、预测输出、代码排序、填空、找错误行、带自动测试的编程题以及主动回忆。间隔重复会在你即将遗忘时安排复习。界面和课程支持英语和俄语，源代码在 GitHub 上以 MIT 许可证开源。",
         features: [
           "从零开始的 Python 课程：6 个模块、22 节课、144 道练习",
           "7 种练习类型，包括带自动测试的编程题",
           "间隔重复（SM-2-lite）与主动回忆",
           "每日目标、XP、连续天数和进度统计",
-          "包含 37 张参考卡片和搜索功能的速查表"
+          "包含 37 张参考卡片和搜索功能的速查表",
+          "英语和俄语界面，可随时切换语言"
         ],
-        meta: ["Windows 10/11 x64", "压缩包 769 KB", "无需安装", "MIT 许可证"],
-        sizeLabel: "769 KB",
+        meta: ["Windows 10/11 x64", "压缩包 803 KB", "无需安装", "MIT 许可证"],
+        sizeLabel: "803 KB",
         sections: [
           {
             title: "功能",
@@ -1358,7 +1364,7 @@ window.SITE_PROJECTS = [
               "间隔重复（SM-2-lite）：每道题有自己的下次复习日期；答对会延长间隔，答错会更早再次出现。",
               "先主动回忆：先作答再看解析。点击“显示答案”会如实展示答案，但该题不计为已解决。",
               "每日目标、XP、连续天数、14 天活动图表、模块进度、薄弱点和首次正确率；速查表中有 37 张参考卡片。",
-              "俄语界面，支持 90-125% 字体缩放。进度保存在本地的 %APPDATA%\\CodeRecall\\progress.txt，可在设置中导出。"
+              "英语和俄语界面与课程，支持 90-125% 字体缩放。进度保存在本地的 %APPDATA%\\CodeRecall\\progress.txt，可在设置中导出。"
             ]
           },
           {
@@ -1378,11 +1384,11 @@ window.SITE_PROJECTS = [
               "只有代码自动检查需要安装 Python 3.9+（会自动识别 python、py -3 或 python3）。理论、选择题、预测输出、代码排序、找错误、回忆题和复习无需 Python 也可使用。",
               "代码不在沙盒中运行：它会在本机执行，每个测试限时 6 秒。请只运行自己的学习代码。",
               "无需安装、无需管理员权限、无广告、无遥测、无需联网。",
-              "压缩包内容：CodeRecall.exe、README.md、LICENSE 和截图。界面目前仅支持俄语。"
+              "压缩包内容：CodeRecall.exe、README.md、LICENSE 和截图。界面和课程支持英语和俄语。"
             ]
           }
         ],
-        note: "只有代码自动检查需要 Python 3，其他功能无需 Python。代码在本机运行且没有沙盒隔离。界面目前仅支持俄语。",
+        note: "只有代码自动检查需要 Python 3，其他功能无需 Python。代码在本机运行且没有沙盒隔离。界面和课程支持英语和俄语。",
         screenshotAlt: "CodeRecall 主窗口：每日目标、连续学习天数和“继续学习”按钮"
       }
     }
